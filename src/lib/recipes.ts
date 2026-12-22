@@ -29,7 +29,11 @@ export const matches = (recipe: Recipe, query: string) => {
   return [recipe.name, ...names].join(' ').toLowerCase().includes(query.trim().toLowerCase());
 };
 
+/** "a", "a and b" or "a, b, and c". Written out because phones' JavaScript engines may lack Intl.ListFormat. */
+export const listText = (items: string[]) =>
+  items.length < 3 ? items.join(' and ') : `${items.slice(0, -1).join(', ')}, and ${items[items.length - 1]}`;
+
 export const allergenText = (recipe: Recipe) =>
   recipe.contains.length
-    ? `Contains ${new Intl.ListFormat('en-US').format(recipe.contains)}.`
+    ? `Contains ${listText(recipe.contains)}.`
     : 'No major allergens listed in these ingredients.';

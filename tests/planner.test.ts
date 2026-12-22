@@ -3,7 +3,7 @@ import { INGREDIENTS } from '../src/data/ingredients';
 import { VIDEOS } from '../src/data/videos';
 import { amount, fraction } from '../src/lib/format';
 import { MIN_CALORIES, dayCalories, suggestAnother, suggestWeek } from '../src/lib/planner';
-import { ALLERGENS, RECIPES, RECIPE_BY_ID, fits } from '../src/lib/recipes';
+import { ALLERGENS, RECIPES, RECIPE_BY_ID, fits, listText } from '../src/lib/recipes';
 import { AISLES, estimatedTotal, shoppingList } from '../src/lib/shopping';
 import { initialState, restore } from '../src/lib/store';
 import type { State } from '../src/lib/types';
@@ -146,6 +146,12 @@ describe('saved data', () => {
 });
 
 describe('format', () => {
+  it('joins lists the way the browser does', () => {
+    const list = new Intl.ListFormat('en-US');
+    for (const items of [['milk'], ['milk', 'eggs'], ['milk', 'eggs', 'wheat'], ['a', 'b', 'c', 'd']])
+      expect(listText(items)).toBe(list.format(items));
+  });
+
   it('writes amounts people can measure', () => {
     expect([0.1, 0.5, 1, 1.26, 2.75].map(fraction)).toEqual(['¼', '½', '1', '1¼', '2¾']);
     expect(amount('oats', 2)).toBe('2 cups');
