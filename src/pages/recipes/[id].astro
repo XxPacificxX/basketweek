@@ -1,6 +1,8 @@
 ---
 import RecipeActions from '../../components/RecipeActions';
+import RecipeVideo from '../../components/RecipeVideo';
 import { INGREDIENTS } from '../../data/ingredients';
+import { VIDEOS } from '../../data/videos';
 import Base from '../../layouts/Base.astro';
 import { amount } from '../../lib/format';
 import { plateSvg } from '../../lib/plate';
@@ -9,6 +11,7 @@ import type { Recipe } from '../../lib/types';
 
 export const getStaticPaths = () => RECIPES.map((recipe) => ({ params: { id: recipe.id }, props: { recipe } }));
 const { recipe } = Astro.props as { recipe: Recipe };
+const video = VIDEOS[recipe.id];
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -38,6 +41,19 @@ const jsonLd = {
       <RecipeActions id={recipe.id} client:load />
       <h2>Method</h2>
       <ol>{recipe.steps.map((step) => <li>{step}</li>)}</ol>
+      {
+        video && (
+          <Fragment>
+            <h2>Watch a similar recipe</h2>
+            {video.note && <p>How it differs: {video.note}</p>}
+            <RecipeVideo video={video} client:visible />
+            <p class="muted">
+              This video is by another cook and may use other ingredients or amounts. Follow the recipe, cooking
+              temperatures and allergens on this page.
+            </p>
+          </Fragment>
+        )
+      }
       <h2>Allergens</h2>
       <p>{allergenText(recipe)} Brands vary, so always check the labels.</p>
       <p class="muted">Calories are estimates based on USDA food data. <a href="/about">How the numbers work</a></p>

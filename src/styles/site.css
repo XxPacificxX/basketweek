@@ -539,6 +539,27 @@ ol li {
   margin-top: 10px;
   font-weight: 600;
 }
+.video {
+  margin-top: 10px;
+}
+.video iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 10px;
+  background: #000;
+}
+.video button {
+  width: 100%;
+  min-height: 110px;
+  gap: 14px;
+  background: var(--soft);
+  text-align: left;
+}
+.video p {
+  margin: 10px 0;
+}
 .prose {
   max-width: 68ch;
 }
@@ -720,6 +741,7 @@ ol li {
   header,
   footer,
   nav,
+  .video,
   .no-print,
   .row-actions,
   .progress,

@@ -61,3 +61,10 @@ export interface State {
   extras: { text: string; done: boolean }[];
   hideDone: boolean;
 }
+
+export interface Video {
+  youtubeId: string;
+  title: string;
+  channel: string;
+  note?: string;
+}

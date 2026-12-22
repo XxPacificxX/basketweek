@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { INGREDIENTS } from '../src/data/ingredients';
+import { VIDEOS } from '../src/data/videos';
 import { amount, fraction } from '../src/lib/format';
 import { MIN_CALORIES, dayCalories, suggestAnother, suggestWeek } from '../src/lib/planner';
 import { ALLERGENS, RECIPES, RECIPE_BY_ID, fits } from '../src/lib/recipes';
@@ -28,6 +29,13 @@ describe('data', () => {
   it('has a USDA source for every ingredient except oat milk', () => {
     const missing = Object.keys(INGREDIENTS).filter((key) => !INGREDIENTS[key].fdcId);
     expect(missing).toEqual(['oatmilk']);
+  });
+
+  it('has one valid, unshared video for every recipe', () => {
+    expect(Object.keys(VIDEOS).sort()).toEqual(RECIPES.map((r) => r.id).sort());
+    const ids = Object.values(VIDEOS).map((v) => v.youtubeId);
+    for (const id of ids) expect(id).toMatch(/^[\w-]{11}$/);
+    expect(new Set(ids).size).toBe(ids.length);
   });
 
   it('gives every recipe a believable calorie count', () => {

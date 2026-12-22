@@ -1,0 +1,255 @@
+import type { Video } from '../lib/types';
+
+// One YouTube video per recipe, matched by title and channel. note says where a video differs from our recipe.
+export const VIDEOS: Record<string, Video> = {
+  'berry-oatmeal': {
+    youtubeId: 'isi4AvmgLrU',
+    title: 'Creamy and Old Fashioned Oatmeal with Fresh Blueberries',
+    channel: 'Recipes.net',
+    note: 'Uses fresh blueberries; ours uses frozen berries and oat milk.',
+  },
+  'peanut-butter-banana-toast': {
+    youtubeId: '3xQkGc0JFf0',
+    title: 'Peanut Butter Banana Toast - Simple & Delicious!',
+    channel: 'Sunny Eli Kitchen',
+  },
+  'spinach-tomato-scramble': {
+    youtubeId: 'kLLwxA8S1j4',
+    title: 'Healthy Spinach & Tomato Egg Scramble (5-Min Breakfast!)',
+    channel: 'Nourish with Joy',
+  },
+  'apple-almond-yogurt-bowl': {
+    youtubeId: 'ot7F9Q7JTuw',
+    title: 'Cinnamon Apple Yogurt Bowls Recipe',
+    channel: 'Kitchen CloseUp',
+    note: 'Adds cinnamon; ours uses toasted oats and almonds.',
+  },
+  'avocado-chickpea-toast': {
+    youtubeId: 'nQPWzRCchO0',
+    title: 'Zesty Smashed Chickpea Avocado Toast Recipe',
+    channel: 'Original Recipes by Daily Meal',
+  },
+  'sweet-potato-bean-hash': {
+    youtubeId: 'iWFcOPpVwNk',
+    title: 'Sweet Potato & Black Bean Breakfast Hash',
+    channel: 'livegood',
+  },
+  'egg-and-bean-breakfast-burrito': {
+    youtubeId: 'L4Rax5oUYVE',
+    title: 'Breakfast Burrito with Eggs and Beans Recipe',
+    channel: 'Get Cracking',
+  },
+  'banana-cinnamon-oatmeal': {
+    youtubeId: 'qj6cMEjbVZE',
+    title: 'Banana Cinnamon Raisin Oatmeal Recipe (with quick oats)',
+    channel: 'Shweta in the Kitchen',
+    note: 'Uses quick oats and raisins; ours uses rolled oats and no raisins.',
+  },
+  'cottage-cheese-with-pear-and-walnuts': {
+    youtubeId: 'A5Somz7NsX8',
+    title: 'Fresh Pears with Honey and Walnut Cottage Cheese',
+    channel: 'Daisy Brand',
+    note: 'Adds honey; ours uses cinnamon.',
+  },
+  'potato-and-pepper-breakfast-skillet': {
+    youtubeId: 'P6OwRPk7euY',
+    title: 'Egg Potato Hash Recipe / One Pot Skillet Breakfast Recipe',
+    channel: 'Sans Cuisine',
+  },
+  'overnight-apple-oats': {
+    youtubeId: 'fM4023i_tCc',
+    title: 'You’ll Never Skip Breakfast Again After These Apple Walnut Overnight Oats!',
+    channel: 'Amallia Eka',
+  },
+  'chicken-avocado-wrap': {
+    youtubeId: 'mG6BdfHQzNU',
+    title: 'Chicken Avocado Wrap',
+    channel: 'My Fussy Eater (Ciara Attwell)',
+  },
+  'chickpea-cucumber-salad': {
+    youtubeId: 'uXeiIzaOHzs',
+    title: 'Chickpea, Cucumber & Feta Salad',
+    channel: 'The Domestic Geek',
+  },
+  'tomato-lentil-soup': { youtubeId: 'Yj5skwA1At8', title: 'Lentil Tomato Soup', channel: 'How To Cook Great' },
+  'black-bean-quesadilla': {
+    youtubeId: 'nYWnyZmN6YU',
+    title: 'How to Make Black Bean Quesadillas',
+    channel: 'Mission Foods',
+  },
+  'sweet-potato-quinoa-bowl': {
+    youtubeId: 'U4MYNySnuOY',
+    title: 'Sweet Potato & Chickpea Buddha Bowl Recipe',
+    channel: 'Shira Bentley',
+    note: 'The title doesn’t mention quinoa, so cook that from the steps here.',
+  },
+  'chicken-and-corn-rice-bowl': {
+    youtubeId: 'yZ5ZzKObwE0',
+    title: 'Street Corn Chicken Rice Bowl',
+    channel: 'CookingWithTrish',
+    note: 'A street corn version; ours is plain corn with lime.',
+  },
+  'lime-black-bean-rice-bowl': {
+    youtubeId: 'I8roaa6e-f0',
+    title: 'Vegetarian Black Beans with Rice and Avocado',
+    channel: 'Everyday Food',
+  },
+  'tuna-and-kidney-bean-salad': {
+    youtubeId: 'l5AU_VpJj3s',
+    title: 'How To Make Healthy Kidney Bean Tuna Salad',
+    channel: 'CutsNBurns',
+  },
+  'vegetable-bean-minestrone': {
+    youtubeId: 'fUecQtNkhyw',
+    title: '1-Pot Vegan Minestrone Soup',
+    channel: 'Minimalist Baker',
+  },
+  'tomato-mozzarella-toastie': {
+    youtubeId: '__83OjctB30',
+    title: 'Tomato & Spinach Grilled Cheese Sandwich Recipe',
+    channel: 'Raslicious',
+  },
+  'turkey-taco-wrap': {
+    youtubeId: 'goziQD-m6Tw',
+    title: 'Turkey Taco Wrap Recipe: How to Make a Healthy Taco',
+    channel: 'Dishin With Di',
+  },
+  'baked-potato-with-beans': {
+    youtubeId: 'bdN5GdkXdAs',
+    title: 'Cook-a-long recipe - baked potato with beans',
+    channel: 'NHS Greater Glasgow and Clyde',
+    note: 'Ours tops the potato with kidney beans, salsa and cheddar.',
+  },
+  'lemon-salmon-with-broccoli': {
+    youtubeId: 'nzrvc0NIvGI',
+    title: 'Baked Salmon and Broccoli',
+    channel: 'USC WorkWell Center',
+  },
+  'beef-and-bean-chili': {
+    youtubeId: 'cb38UwRCfdI',
+    title: 'Ground Beef and Bean Chili',
+    channel: 'The Healthy-ish Food',
+  },
+  'chicken-stir-fry': { youtubeId: 'bzaGRgWM5VA', title: 'Chicken Stir Fry Recipe', channel: 'SF Cooking Studio' },
+  'coconut-chickpea-curry': {
+    youtubeId: 'z-CSOO5mAAE',
+    title: 'Coconut Chickpea Curry with Spinach',
+    channel: 'Latifs Inspired',
+  },
+  'tomato-spinach-pasta': {
+    youtubeId: 'AL7XzzvlhOk',
+    title: 'Crazy Good Tomato Spinach Pasta! Simple One-Pan Dinner',
+    channel: 'Two Plates',
+    note: 'A one-pan version; ours boils the pasta separately.',
+  },
+  'black-bean-corn-tacos': { youtubeId: 'saKR-Cc5ak8', title: 'Black Bean and Corn Tacos', channel: 'Recipe Magik' },
+  'crispy-tofu-fried-rice': {
+    youtubeId: 'O_Dq4u-3R0g',
+    title: 'Easy Tofu Fried Rice Recipe',
+    channel: 'Shamali’s Delicious Dishes',
+  },
+  'lentil-stuffed-peppers': {
+    youtubeId: 'nMS_24mmp7I',
+    title: 'Stuffed Bell Peppers with rice and lentils',
+    channel: 'Nico’s Recipes',
+  },
+  'chicken-and-sweet-potato-traybake': {
+    youtubeId: 'u7qA2OtB6uk',
+    title: 'Sheet Pan Roasted Chicken, Sweet Potatoes, & Broccoli + Meal Prep',
+    channel: 'Gimme Delicious',
+  },
+  'pepper-and-feta-omelet': {
+    youtubeId: 'QjSC8EvBNww',
+    title: 'Spinach & Peppers Omelette',
+    channel: 'Daily Meals - Cook, Eat, Repeat',
+    note: 'Ours adds feta and a sweet potato on the side.',
+  },
+  'shrimp-rice-noodle-stir-fry': {
+    youtubeId: 'hC0NxfP_01Y',
+    title: 'Shrimp, Rice Noodles & Veggie Stir Fry!',
+    channel: 'Come On In!',
+  },
+  'turkey-bolognese': { youtubeId: 'gix2-FwHBqg', title: 'Ground Turkey Bolognese', channel: 'Delish' },
+  'mushroom-quinoa-pilaf': {
+    youtubeId: '--5iTYDBtUc',
+    title: 'Mushroom and Quinoa pilaf Vegan',
+    channel: 'Japanese Cooking Lovers by Yuri',
+  },
+  'zucchini-lemon-pasta': { youtubeId: 'a60oIvaXhLA', title: 'Lemon Zucchini Pasta', channel: 'Recipe Magik' },
+  'kidney-bean-tomato-curry': {
+    youtubeId: 'Jea1y4KTi8Q',
+    title: 'Rajma - Kidney Bean Curry',
+    channel: 'Latifs Inspired',
+    note: 'A rajma, the Indian kidney bean curry; ours is a simple version with curry powder.',
+  },
+  'lemon-chicken-with-potatoes-and-green-beans': {
+    youtubeId: 'kYYNalfcua0',
+    title: 'How to Make Greek Style Lemon Chicken with Potatoes and Green Beans',
+    channel: 'Rosie Cooks',
+    note: 'A Greek-style version.',
+  },
+  'beef-and-cabbage-rice-bowl': {
+    youtubeId: 'FwOLI2G6tGQ',
+    title: 'Chinese Ground Beef and Cabbage Stir-Fry',
+    channel: 'Krista’s Country Kitchen',
+    note: 'Ours is served over rice.',
+  },
+  'banana-and-berry-bowl': {
+    youtubeId: 'X6qKQ2GizKQ',
+    title: 'Easy Fruit Salad',
+    channel: 'Cooking with Shirani',
+    note: 'A general fruit salad; ours is just banana and blueberries.',
+  },
+  'boiled-eggs-and-cucumber': {
+    youtubeId: 'dg51LRrfWY0',
+    title: 'The Best Way to Hard-Cook Eggs (and Peel Them)',
+    channel: 'America’s Test Kitchen',
+    note: 'Covers the eggs only.',
+  },
+  'apple-and-peanut-butter': {
+    youtubeId: '-KsmVi6DU_c',
+    title: 'How to Core and Slice an Apple',
+    channel: 'Cutco Cutlery',
+    note: 'Covers the apple only.',
+  },
+  'yogurt-and-berries': {
+    youtubeId: 'mLfHz7oHgfY',
+    title: 'Blueberry Greek Yogurt Parfait',
+    channel: 'Cooking Conspiracy',
+    note: 'A parfait; ours is just yogurt and blueberries.',
+  },
+  'carrots-and-hummus': {
+    youtubeId: 'pWPX-FlbDR8',
+    title: 'How to Cut Carrots Into Sticks 2 Ways (Great for Snacking!)',
+    channel: 'The Haven with Rachel',
+    note: 'Covers the carrots only.',
+  },
+  'almonds-and-dark-chocolate': {
+    youtubeId: 'K6NJ_Kh1qj4',
+    title: 'Nutty Dark Chocolate Bites',
+    channel: 'easy cooking with das',
+    note: 'A related treat; ours is just the two ingredients, with no cooking.',
+  },
+  'stovetop-popcorn': {
+    youtubeId: 'Eukue9sR3O0',
+    title: 'How to Make Popcorn on the Stove (The Easy Way)',
+    channel: 'Alex Kojfman',
+  },
+  'orange-and-almonds': {
+    youtubeId: '4sdDJyZir7w',
+    title: 'How to peel and segment an orange the easy way',
+    channel: 'Great British Chefs',
+    note: 'Covers the orange only.',
+  },
+  'cottage-cheese-and-cucumber': {
+    youtubeId: 'b2AwoZTDyYw',
+    title: 'Cucumber & Cottage Cheese Salad!',
+    channel: 'Chef Carter’s Cooking Corner',
+  },
+  'peanut-butter-pear-toast': {
+    youtubeId: 'xg5W77-MZbc',
+    title: 'Peanut Butter Toast with Apples',
+    channel: 'Southern Oklahoma Library System',
+    note: 'Uses apple; swap in the pear.',
+  },
+};

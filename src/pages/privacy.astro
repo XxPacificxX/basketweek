@@ -3,15 +3,18 @@ import EraseData from '../components/EraseData';
 import Base from '../layouts/Base.astro';
 ---
 
-<Base title="Privacy" description="Basketweek keeps your plan in your own browser. There are no accounts, ads or trackers.">
+<Base title="Privacy" description="Basketweek keeps your plan in your own browser. There are no accounts, and videos load only if you play them.">
   <div class="prose">
     <h1>Privacy</h1>
-    <p>Your plan stays on your device. Basketweek has no accounts, no ads and no tracking.</p>
+    <p>Your plan stays on your device. Basketweek has no accounts, no ads and no tracking of its own. Recipe videos come from YouTube and load only if you press play.</p>
     <h2>What is saved</h2>
     <p>Your browser saves your meals, calorie target, foods to avoid, favorites, shopping list and any prices you enter. This is never sent to us. It does not move to your other devices, and clearing your browser data removes it.</p>
     <h2>What others can see</h2>
     <p>The company that hosts this website may keep standard visit records, such as internet addresses, to run the service. If you follow a link to a store, that store sees the item you looked up and its own privacy policy applies.</p>
+    <h2>Recipe videos</h2>
+    <p>Nothing is sent to YouTube until you press play. When you do, YouTube receives your internet address and may store information in your browser and use it under <a href="https://policies.google.com/privacy">Google's privacy policy</a>. Its player and ads are outside our control. By playing a video you agree to the <a href="https://www.youtube.com/t/terms">YouTube terms of service</a>.</p>
     <h2>Erase your data</h2>
     <EraseData client:load />
+    <p>This erases what Basketweek saved. To clear anything YouTube saved, use your browser's settings.</p>
   </div>
 </Base>
