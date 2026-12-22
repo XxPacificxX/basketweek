@@ -1,0 +1,58 @@
+---
+import '@fontsource-variable/figtree';
+import '@fontsource-variable/gabarito';
+import '../styles/site.css';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Pages that open with a beet band hide the gap under the header. */
+  flush?: boolean;
+}
+const { title, description, flush } = Astro.props;
+const path = Astro.url.pathname;
+const links = [
+  ['/plan', 'Week'],
+  ['/recipes', 'Recipes'],
+  ['/shopping', 'Shopping list'],
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title === 'Basketweek' ? 'Basketweek: free weekly meal planner' : `${title} | Basketweek`}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#8a1246" />
+    <link rel="icon" href="/brand/basketweek-favicon.svg" />
+    <link rel="apple-touch-icon" href="/brand/basketweek-app-icon-180.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="band">
+      <div class="wrap bar-row">
+        <a href="/" class="logo"><img src="/brand/basketweek-logo-white.svg" alt="Basketweek" width="492" height="80" /></a>
+        <nav aria-label="Main">
+          {links.map(([href, label]) => <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>)}
+        </nav>
+      </div>
+    </header>
+    <main id="content" class:list={{ 'wrap page': !flush }}><slot /></main>
+    <footer>
+      <div class="wrap">
+        <p>Plan the week. Shop one list.</p>
+        <p><a href="/about">How the numbers work</a> <a href="/privacy">Privacy</a></p>
+        <p class="muted">Basketweek gives general meal ideas, not medical advice. Always check food labels.</p>
+      </div>
+    </footer>
+    <script>
+      if (import.meta.env.PROD && 'serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
+    </script>
+  </body>
+</html>

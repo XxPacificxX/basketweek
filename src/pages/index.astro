@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import { plateSvg } from '../lib/plate';
+import { RECIPES, RECIPE_BY_ID } from '../lib/recipes';
+
+const hero = ['tomato-lentil-soup', 'berry-oatmeal', 'lemon-salmon-with-broccoli', 'coconut-chickpea-curry', 'spinach-tomato-scramble', 'crispy-tofu-fried-rice', 'orange-and-almonds'];
+const featured = ['coconut-chickpea-curry', 'chicken-stir-fry', 'tomato-spinach-pasta', 'black-bean-corn-tacos'].map((id) => RECIPE_BY_ID[id]);
+---
+
+<Base title="Basketweek" description="Free weekly meal plans, recipes and one shopping list. Plan by calories or by the meals you like." flush>
+  <section class="band hero">
+    <div class="wrap">
+      <div>
+        <h1>Plan the week. Shop one list.</h1>
+        <p>Pick the meals you like, or set a daily calorie target and get a week that fits. Basketweek turns it into recipes and a single shopping list with an estimated cost.</p>
+        <a class="button main" href="/plan">Plan my week</a>
+        <p class="small">Free to use, with no account.</p>
+      </div>
+      <div class="basket" aria-hidden="true">
+        {hero.map((id) => <Fragment set:html={plateSvg(RECIPE_BY_ID[id])} />)}
+      </div>
+    </div>
+  </section>
+  <section class="wrap page points">
+    <div><h2>A week that fits you</h2><p>Plan for one to eight people. Choose vegetarian or vegan meals, and leave out foods you avoid.</p></div>
+    <div><h2>Less waste, lower cost</h2><p>Turn on "Keep grocery cost down" and your meals share ingredients, so more of each pack gets used.</p></div>
+    <div><h2>A list for the store</h2><p>Items are combined and sorted by aisle. Tick them off as you shop, even when the signal drops.</p></div>
+  </section>
+  <section class="wrap page">
+    <div class="title-row"><h2>Dinners to start with</h2><a href="/recipes">See all {RECIPES.length} recipes</a></div>
+    <div class="cards four">
+      {featured.map((r) => (
+        <a class="card" href={`/recipes/${r.id}`}>
+          <Fragment set:html={plateSvg(r)} />
+          <b>{r.name}</b>
+          <small>{r.kcal} cal · {r.minutes} min</small>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

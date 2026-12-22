@@ -1,0 +1,8 @@
+---
+import Shopping from '../components/Shopping';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Shopping list" description="One shopping list for your whole week, sorted by aisle, with an estimated cost.">
+  <Shopping client:only="preact"><p slot="fallback">Loading your list. This page needs JavaScript.</p></Shopping>
+</Base>

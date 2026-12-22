@@ -1,0 +1,8 @@
+---
+import Planner from '../components/Planner';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Plan your week" description="Set a daily calorie target or choose your own meals, and get a full week of recipes." flush>
+  <Planner client:only="preact"><p slot="fallback" class="wrap page">Loading your week. This page needs JavaScript.</p></Planner>
+</Base>

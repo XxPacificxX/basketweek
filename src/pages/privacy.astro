@@ -1,0 +1,17 @@
+---
+import EraseData from '../components/EraseData';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Privacy" description="Basketweek keeps your plan in your own browser. There are no accounts, ads or trackers.">
+  <div class="prose">
+    <h1>Privacy</h1>
+    <p>Your plan stays on your device. Basketweek has no accounts, no ads and no tracking.</p>
+    <h2>What is saved</h2>
+    <p>Your browser saves your meals, calorie target, foods to avoid, favorites, shopping list and any prices you enter. This is never sent to us. It does not move to your other devices, and clearing your browser data removes it.</p>
+    <h2>What others can see</h2>
+    <p>The company that hosts this website may keep standard visit records, such as internet addresses, to run the service. If you follow a link to a store, that store sees the item you looked up and its own privacy policy applies.</p>
+    <h2>Erase your data</h2>
+    <EraseData client:load />
+  </div>
+</Base>

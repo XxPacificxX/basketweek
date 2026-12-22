@@ -1,0 +1,9 @@
+---
+import RecipeBrowser from '../../components/RecipeBrowser';
+import Base from '../../layouts/Base.astro';
+---
+
+<Base title="Recipes" description="Free, simple recipes with calories per serving, allergens and cooking times.">
+  <h1>Recipes</h1>
+  <RecipeBrowser client:load />
+</Base>

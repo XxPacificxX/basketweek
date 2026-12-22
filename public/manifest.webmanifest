@@ -1,0 +1,13 @@
+{
+  "name": "Basketweek",
+  "short_name": "Basketweek",
+  "description": "Free weekly meal plans, recipes and one shopping list.",
+  "start_url": "/plan",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#8a1246",
+  "icons": [
+    { "src": "/brand/basketweek-app-icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/brand/basketweek-app-icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

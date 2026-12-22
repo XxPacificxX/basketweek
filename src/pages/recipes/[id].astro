@@ -1,0 +1,46 @@
+---
+import RecipeActions from '../../components/RecipeActions';
+import { INGREDIENTS } from '../../data/ingredients';
+import Base from '../../layouts/Base.astro';
+import { amount } from '../../lib/format';
+import { plateSvg } from '../../lib/plate';
+import { DIETS, RECIPES, SLOTS, allergenText } from '../../lib/recipes';
+import type { Recipe } from '../../lib/types';
+
+export const getStaticPaths = () => RECIPES.map((recipe) => ({ params: { id: recipe.id }, props: { recipe } }));
+const { recipe } = Astro.props as { recipe: Recipe };
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Recipe',
+  name: recipe.name,
+  author: { '@type': 'Organization', name: 'Basketweek' },
+  recipeCategory: SLOTS[recipe.slot],
+  recipeYield: '1 serving',
+  totalTime: `PT${recipe.minutes}M`,
+  recipeIngredient: Object.entries(recipe.ingredients).map(([key, n]) => `${amount(key, n)} ${INGREDIENTS[key].name.toLowerCase()}`),
+  recipeInstructions: recipe.steps.map((text) => ({ '@type': 'HowToStep', text })),
+  nutrition: { '@type': 'NutritionInformation', calories: `${recipe.kcal} calories` },
+};
+---
+
+<Base title={recipe.name} description={`${recipe.name}: ${recipe.kcal} calories a serving, ready in ${recipe.minutes} minutes.`}>
+  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd).replaceAll('<', '\\u003c')} />
+  <article class="recipe">
+    <div class="picture" set:html={plateSvg(recipe)} />
+    <div>
+      <p><a href="/recipes">All recipes</a></p>
+      <h1>{recipe.name}</h1>
+      <p class="facts">
+        <span>{recipe.kcal} calories a serving</span><span>{recipe.minutes} min</span><span>{SLOTS[recipe.slot]}</span>
+        {recipe.diet > 0 && <span>{DIETS[recipe.diet]}</span>}
+      </p>
+      <RecipeActions id={recipe.id} client:load />
+      <h2>Method</h2>
+      <ol>{recipe.steps.map((step) => <li>{step}</li>)}</ol>
+      <h2>Allergens</h2>
+      <p>{allergenText(recipe)} Brands vary, so always check the labels.</p>
+      <p class="muted">Calories are estimates based on typical ingredients. <a href="/about">How the numbers work</a></p>
+    </div>
+  </article>
+</Base>
