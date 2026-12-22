@@ -1,5 +1,10 @@
 # Basketweek
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/logo/basketweek-logo-light.svg">
+  <img src="brand/logo/basketweek-logo-color.svg" alt="Basketweek logo" width="320">
+</picture>
+
 Plan the week. Shop one list. A free weekly meal planner that turns meals or a calorie target into recipes and one
 shopping list with an estimated cost.
 
@@ -21,6 +26,7 @@ npm run build    # type check, then build the site into dist/
 - `src/components/` holds the interactive parts, built with Preact.
 - `src/pages/` holds the pages, built with Astro. Each recipe gets its own page.
 - `mobile/` holds the iPhone and Android app. See its own README.
+- `brand/` holds the [brand guide](brand/brand-guide.md), color and type tokens, and every logo file.
 - `public/sw.js` keeps the site working offline.
 
 Everything a person enters stays in their browser. There is no server, account or tracking.
