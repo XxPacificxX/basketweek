@@ -8,10 +8,10 @@ import { averageCalories, dayCalories, emptyWeek, mealCalories, suggestWeek } fr
 import { DAYS, DIETS, RECIPE_BY_ID, SLOTS, fits } from '@shared/lib/recipes';
 import { estimatedTotal } from '@shared/lib/shopping';
 import type { State } from '@shared/lib/types';
-import { LOGO_WHITE } from '@/components/logo';
+import { logoSvg } from '@/components/logo';
 import { RecipeRow } from '@/components/recipe';
 import { useToast } from '@/components/toast';
-import { Band, Bar, Button, Page, T, styles } from '@/components/ui';
+import { Band, Button, Page, T, styles } from '@/components/ui';
 import { update, useStore } from '@/store';
 import { useColors } from '@/theme';
 
@@ -22,15 +22,15 @@ export default function Week() {
   const c = useColors();
   const say = useToast();
   const [d, setDay] = useState(today);
+  const now = today();
 
   const average = averageCalories(state.week);
   const total = estimatedTotal(state);
   const eaten = dayCalories(state.week[d]);
   const misfits = state.week.flat().filter((meal) => meal && !fits(RECIPE_BY_ID[meal.id], state)).length;
   const settings = [
-    `${number(state.calories)} calories a day`,
     `${state.people} ${state.people === 1 ? 'person' : 'people'}`,
-    DIETS[state.diet],
+    DIETS[state.diet].toLowerCase(),
     state.avoid.length > 0 && `no ${state.avoid.join(', ')}`,
     state.lowCost && 'low cost',
   ]
@@ -46,76 +46,58 @@ export default function Week() {
     <Page
       top={
         <Band>
-          <View accessible accessibilityRole="image" accessibilityLabel="Basketweek">
-            <SvgXml xml={LOGO_WHITE} width={172} height={28} />
-          </View>
-          <T color={c.onBeetMuted}>{settings}</T>
           <View style={styles.row}>
-            <Button
-              kind="main"
-              label="Suggest my week"
-              style={styles.flex}
-              onPress={() =>
-                change('New week suggested', (draft) => {
-                  draft.week = suggestWeek(draft);
-                  draft.inCart = {};
-                })
-              }
-            />
-            <Button kind="onBeet" label="Settings" onPress={() => router.push('/settings')} />
+            <View accessible accessibilityRole="image" accessibilityLabel="Basketweek" style={styles.flex}>
+              <SvgXml xml={logoSvg(c.logo, c.onHeader)} width={195} height={30} />
+            </View>
+            <Button kind="onHeader" label="Settings" onPress={() => router.push('/settings')} />
+          </View>
+          <View>
+            <T kind="title" color={c.onHeader}>
+              {DAYS[d]}
+              {d === now && ', today'}
+            </T>
+            <T color={c.onHeaderMuted}>
+              {number(eaten)} of {number(state.calories)} calories
+            </T>
+          </View>
+          <View style={own.days}>
+            {DAYS.map((name, i) => {
+              const color = i === d ? c.onMain : c.onHeader;
+              const date = new Date();
+              date.setDate(date.getDate() - now + i);
+              return (
+                <Pressable
+                  key={name}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: i === d }}
+                  accessibilityLabel={i === now ? `${name}, today` : name}
+                  onPress={() => setDay(i)}
+                  style={[
+                    own.day,
+                    i === now && { borderColor: c.onHeader },
+                    i === d && { backgroundColor: c.main, borderColor: c.main },
+                  ]}
+                >
+                  <T kind="small" color={color} maxFontSizeMultiplier={1.2} style={own.dayName}>
+                    {name.slice(0, 3)}
+                  </T>
+                  <T kind="label" color={color} maxFontSizeMultiplier={1.2}>
+                    {date.getDate()}
+                  </T>
+                </Pressable>
+              );
+            })}
           </View>
         </Band>
       }
     >
-      <View style={own.summary}>
-        <T kind="heading">{average ? `Your week averages ${number(average)} calories a day` : 'Your week is empty'}</T>
-        <T>
-          {average
-            ? `Estimated groceries: ${money(total)} for the week, or ${money(total / state.people / 7)} a person a day.`
-            : 'Suggest a week above, or add meals one at a time.'}
+      {misfits > 0 && (
+        <T kind="label">
+          {misfits === 1 ? '1 planned meal does' : `${misfits} planned meals do`} not fit your food settings. Suggest a
+          new week to replace {misfits === 1 ? 'it' : 'them'}.
         </T>
-        {misfits > 0 && (
-          <T kind="label">
-            {misfits === 1 ? '1 planned meal does' : `${misfits} planned meals do`} not fit your food settings. Suggest
-            a new week to replace {misfits === 1 ? 'it' : 'them'}.
-          </T>
-        )}
-      </View>
-
-      <View style={own.days}>
-        {DAYS.map((name, i) => {
-          const isToday = i === today();
-          return (
-            <Pressable
-              key={name}
-              accessibilityRole="button"
-              accessibilityState={{ selected: i === d }}
-              accessibilityLabel={isToday ? `${name}, today` : name}
-              onPress={() => setDay(i)}
-              style={[
-                own.day,
-                { backgroundColor: isToday ? c.sun : c.soft, borderColor: i === d ? c.link : isToday ? c.sun : c.soft },
-              ]}
-            >
-              <T kind="label" color={isToday ? c.onSun : c.ink} maxFontSizeMultiplier={1.2} style={own.dayText}>
-                {name.slice(0, 3)}
-              </T>
-            </Pressable>
-          );
-        })}
-      </View>
-
-      <View style={own.summary}>
-        <T kind="heading">
-          {DAYS[d]}
-          {d === today() && ', today'}
-        </T>
-        <Bar share={eaten / state.calories} />
-        <T kind="small">
-          {number(eaten)} of {number(state.calories)} calories
-        </T>
-      </View>
-
+      )}
       {state.week[d].map((meal, s) =>
         meal ? (
           <RecipeRow
@@ -146,6 +128,25 @@ export default function Week() {
         ),
       )}
 
+      <Button
+        kind="main"
+        label="Suggest my week"
+        onPress={() =>
+          change('New week suggested', (draft) => {
+            draft.week = suggestWeek(draft);
+            draft.inCart = {};
+          })
+        }
+      />
+      <View style={own.summary}>
+        <T kind="heading">{average ? `Your week averages ${number(average)} calories a day` : 'Your week is empty'}</T>
+        <T>
+          {average
+            ? `Estimated groceries: ${money(total)} for the week, or ${money(total / state.people / 7)} a person a day.`
+            : 'Suggest a week, or add meals one at a time.'}
+        </T>
+        <T kind="small">Planned for {settings}</T>
+      </View>
       {average > 0 && (
         <Button
           kind="quiet"
@@ -163,12 +164,20 @@ export default function Week() {
 
 const own = StyleSheet.create({
   summary: { gap: 6 },
-  days: { flexDirection: 'row', gap: 5 },
-  day: { flex: 1, minHeight: 48, borderRadius: 10, borderWidth: 3, alignItems: 'center', justifyContent: 'center' },
-  dayText: { fontSize: 14 },
+  days: { flexDirection: 'row', gap: 2, marginHorizontal: -6 },
+  day: {
+    flex: 1,
+    minHeight: 62,
+    borderRadius: 24,
+    borderWidth: 1.5,
+    borderColor: 'transparent',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  dayName: { fontSize: 13 },
   empty: {
     minHeight: 64,
-    borderRadius: 10,
+    borderRadius: 28,
     borderWidth: 1,
     borderStyle: 'dashed',
     alignItems: 'center',

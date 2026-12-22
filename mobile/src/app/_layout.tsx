@@ -23,16 +23,15 @@ export default function RootLayout() {
   const c = useColors();
   const [loaded, setLoaded] = useState(false);
   const [fonts, fontError] = useFonts({
-    'Figtree-Regular': require('../../assets/fonts/Figtree-Regular.ttf'),
-    'Figtree-Medium': require('../../assets/fonts/Figtree-Medium.ttf'),
-    'Figtree-SemiBold': require('../../assets/fonts/Figtree-SemiBold.ttf'),
-    'Gabarito-Bold': require('../../assets/fonts/Gabarito-Bold.ttf'),
-    'Gabarito-ExtraBold': require('../../assets/fonts/Gabarito-ExtraBold.ttf'),
+    'Onest-Regular': require('../../assets/fonts/Onest-Regular.ttf'),
+    'Onest-Medium': require('../../assets/fonts/Onest-Medium.ttf'),
+    'Onest-SemiBold': require('../../assets/fonts/Onest-SemiBold.ttf'),
+    'Parkinsans-SemiBold': require('../../assets/fonts/Parkinsans-SemiBold.ttf'),
+    'Parkinsans-Bold': require('../../assets/fonts/Parkinsans-Bold.ttf'),
   });
-  // White status bar text on the beet tabs, and over the dark gap above an iPhone's pop-up screens.
+  // iPhones leave a dark gap above pop-up screens, so the status bar text turns white there.
   const path = usePathname();
-  const lightText =
-    /^\/(recipes|shopping|more)?$/.test(path) || (Platform.OS === 'ios' && /^\/(settings|meal|pick|item)/.test(path));
+  const lightText = Platform.OS === 'ios' && /^\/(settings|meal|pick|item)/.test(path);
   const ready = loaded && (fonts || !!fontError);
 
   useEffect(() => void load().then(() => setLoaded(true)), []);
@@ -48,7 +47,7 @@ export default function RootLayout() {
       <Stack
         screenOptions={{
           headerTintColor: c.link,
-          headerTitleStyle: { fontFamily: 'Gabarito-Bold', fontSize: 20, color: c.ink },
+          headerTitleStyle: { fontFamily: 'Parkinsans-SemiBold', fontSize: 19, color: c.ink },
           headerStyle: { backgroundColor: c.ground },
           headerShadowVisible: false,
           headerBackButtonDisplayMode: 'minimal',
@@ -56,7 +55,10 @@ export default function RootLayout() {
         }}
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="recipe/[id]" options={{ title: 'Recipe' }} />
+        <Stack.Screen
+          name="recipe/[id]"
+          options={{ title: 'Recipe', headerStyle: { backgroundColor: c.header }, headerTintColor: c.onHeader }}
+        />
         <Stack.Screen name="cook/[id]" options={{ presentation: 'fullScreenModal', headerShown: false }} />
         <Stack.Screen name="settings" options={{ title: 'Plan settings', ...popUp }} />
         <Stack.Screen name="meal" options={{ title: '', ...popUp }} />

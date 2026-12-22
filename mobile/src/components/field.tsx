@@ -26,11 +26,12 @@ export function Input(props: TextInputProps) {
 const own = StyleSheet.create({
   field: { gap: 6 },
   input: {
-    fontFamily: 'Figtree-Medium',
+    fontFamily: 'Onest-Medium',
     fontSize: 16,
     minHeight: 48,
+    minWidth: 0,
     borderWidth: 1,
-    borderRadius: 10,
-    paddingHorizontal: 14,
+    borderRadius: 24,
+    paddingHorizontal: 18,
   },
 });

@@ -65,9 +65,9 @@ const own = StyleSheet.create({
     alignItems: 'center',
     gap: 12,
     minHeight: 60,
-    borderRadius: 12,
+    borderRadius: 32,
     paddingVertical: 6,
-    paddingLeft: 16,
+    paddingLeft: 22,
     paddingRight: 6,
   },
 });

@@ -30,7 +30,7 @@ export default function More() {
     <Page
       top={
         <Band>
-          <T kind="title" color={c.onBeet}>
+          <T kind="title" color={c.onHeader}>
             More
           </T>
         </Band>

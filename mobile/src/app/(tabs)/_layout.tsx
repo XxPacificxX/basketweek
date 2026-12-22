@@ -8,10 +8,10 @@ export default function TabLayout() {
   return (
     <NativeTabs
       backgroundColor={c.ground}
-      indicatorColor={c.line}
-      tintColor={c.link}
-      iconColor={{ default: c.muted, selected: c.link }}
-      labelStyle={{ default: { color: c.muted }, selected: { color: c.link } }}
+      indicatorColor={c.header}
+      tintColor={c.onHeader}
+      iconColor={{ default: c.muted, selected: c.onHeader }}
+      labelStyle={{ default: { color: c.muted }, selected: { color: c.ink } }}
       disableTransparentOnScrollEdge
     >
       <Trigger name="index">

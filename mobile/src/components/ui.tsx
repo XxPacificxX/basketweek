@@ -21,13 +21,13 @@ import type { Recipe } from '@shared/lib/types';
 import { useColors } from '@/theme';
 
 const TEXT = StyleSheet.create({
-  title: { fontFamily: 'Gabarito-ExtraBold', fontSize: 32, lineHeight: 36 },
-  heading: { fontFamily: 'Gabarito-Bold', fontSize: 22, lineHeight: 27 },
-  total: { fontFamily: 'Gabarito-ExtraBold', fontSize: 46, lineHeight: 50, fontVariant: ['tabular-nums'] },
-  body: { fontFamily: 'Figtree-Regular', fontSize: 16, lineHeight: 24 },
-  label: { fontFamily: 'Figtree-SemiBold', fontSize: 16, lineHeight: 20 },
-  small: { fontFamily: 'Figtree-Medium', fontSize: 14, lineHeight: 20 },
-  step: { fontFamily: 'Figtree-Medium', fontSize: 26, lineHeight: 36 },
+  title: { fontFamily: 'Parkinsans-Bold', fontSize: 32, lineHeight: 38 },
+  heading: { fontFamily: 'Parkinsans-SemiBold', fontSize: 22, lineHeight: 27 },
+  total: { fontFamily: 'Parkinsans-Bold', fontSize: 46, lineHeight: 50, fontVariant: ['tabular-nums'] },
+  body: { fontFamily: 'Onest-Regular', fontSize: 16, lineHeight: 24 },
+  label: { fontFamily: 'Onest-SemiBold', fontSize: 16, lineHeight: 20 },
+  small: { fontFamily: 'Onest-Medium', fontSize: 14, lineHeight: 20 },
+  step: { fontFamily: 'Parkinsans-SemiBold', fontSize: 28, lineHeight: 36 },
 });
 
 export function T({
@@ -54,8 +54,8 @@ export const Icon = ({ name, color, size = 22 }: { name: IconName; color: string
 
 interface ButtonProps extends Omit<PressableProps, 'style' | 'children'> {
   label: string;
-  /** main: the one yellow action on a screen. onBeet: an outline on the beet color. */
-  kind?: 'main' | 'plain' | 'quiet' | 'onBeet';
+  /** main: the one filled action on a screen. onHeader: an outline on the header color. */
+  kind?: 'main' | 'plain' | 'quiet' | 'onHeader' | 'headerAction';
   icon?: IconName;
   style?: StyleProp<ViewStyle>;
 }
@@ -63,10 +63,11 @@ interface ButtonProps extends Omit<PressableProps, 'style' | 'children'> {
 export function Button({ label, kind = 'plain', icon, style, disabled, ...props }: ButtonProps) {
   const c = useColors();
   const look = {
-    main: { backgroundColor: c.sun, borderColor: c.sun, color: c.onSun },
+    main: { backgroundColor: c.main, borderColor: c.main, color: c.onMain },
     plain: { backgroundColor: c.ground, borderColor: c.edge, color: c.ink },
     quiet: { backgroundColor: 'transparent', borderColor: 'transparent', color: c.link },
-    onBeet: { backgroundColor: 'transparent', borderColor: c.onBeetMuted, color: c.onBeet },
+    headerAction: { backgroundColor: 'transparent', borderColor: 'transparent', color: c.onHeader },
+    onHeader: { backgroundColor: 'transparent', borderColor: c.onHeader, color: c.onHeader },
   }[kind];
   const { color, ...box } = look;
   return (
@@ -78,7 +79,8 @@ export function Button({ label, kind = 'plain', icon, style, disabled, ...props 
       style={({ pressed }) => [
         styles.button,
         box,
-        kind === 'quiet' && styles.quiet,
+        kind === 'main' && styles.main,
+        (kind === 'quiet' || kind === 'headerAction') && styles.quiet,
         (pressed || disabled) && styles.faded,
         style,
       ]}
@@ -100,13 +102,9 @@ export function Chip({ label, on, onPress, hint }: { label: string; on: boolean;
       accessibilityState={{ selected: on }}
       accessibilityLabel={hint}
       onPress={onPress}
-      style={({ pressed }) => [
-        styles.chip,
-        { backgroundColor: on ? c.beet : c.ground, borderColor: on ? c.beet : c.edge },
-        pressed && styles.faded,
-      ]}
+      style={({ pressed }) => [styles.chip, { backgroundColor: on ? c.ink : c.soft }, pressed && styles.faded]}
     >
-      <T kind="label" color={on ? c.onBeet : c.ink} style={styles.chipText}>
+      <T kind="label" color={on ? c.ground : c.ink} style={styles.chipText}>
         {label}
       </T>
     </Pressable>
@@ -118,8 +116,8 @@ export const Chips = ({ children }: { children: ReactNode }) => <View style={sty
 export function CheckBox({ on }: { on: boolean }) {
   const c = useColors();
   return (
-    <View style={[styles.box, { borderColor: on ? c.beet : c.edge, backgroundColor: on ? c.beet : c.ground }]}>
-      {on && <Icon name={{ ios: 'checkmark', android: 'check', web: 'check' }} color={c.onBeet} size={16} />}
+    <View style={[styles.box, { borderColor: on ? c.leaf : c.edge, backgroundColor: on ? c.leaf : c.ground }]}>
+      {on && <Icon name={{ ios: 'checkmark', android: 'check', web: 'check' }} color={c.onLeaf} size={18} />}
     </View>
   );
 }
@@ -209,7 +207,7 @@ const isIos = Platform.OS === 'ios';
 
 /**
  * Wraps a scrolling view. Moves it above the keyboard on Android, which iPhones do by themselves. With band, the
- * phone's status bar stays on the beet color while the page scrolls.
+ * phone's status bar stays on the header color while the page scrolls.
  */
 export function Frame({ band, children }: { band?: boolean; children: ReactNode }) {
   const c = useColors();
@@ -217,7 +215,7 @@ export function Frame({ band, children }: { band?: boolean; children: ReactNode 
   return (
     <KeyboardAvoidingView style={styles.flex} behavior="padding" enabled={Platform.OS === 'android'}>
       {children}
-      {band && <View style={[styles.strip, { height: top, backgroundColor: c.beet }]} />}
+      {band && <View style={[styles.strip, { height: top, backgroundColor: c.header }]} />}
     </KeyboardAvoidingView>
   );
 }
@@ -243,11 +241,13 @@ export function Page({ children, top }: { children: ReactNode; top?: ReactNode }
   );
 }
 
-/** The beet block at the top of each tab. iPhones move it below the status bar by themselves. */
+/** The colored block at the top of each tab. iPhones move it below the status bar by themselves. */
 export function Band({ children }: { children: ReactNode }) {
   const c = useColors();
   const { top } = useSafeAreaInsets();
-  return <View style={[styles.band, { backgroundColor: c.beet, paddingTop: isIos ? 16 : top + 16 }]}>{children}</View>;
+  return (
+    <View style={[styles.band, { backgroundColor: c.header, paddingTop: isIos ? 16 : top + 16 }]}>{children}</View>
+  );
 }
 
 export const styles = StyleSheet.create({
@@ -258,30 +258,30 @@ export const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   page: { padding: 16, gap: 16 },
-  band: { paddingHorizontal: 16, paddingBottom: 16, gap: 12 },
+  band: {
+    paddingHorizontal: 20,
+    paddingBottom: 20,
+    gap: 12,
+    borderBottomLeftRadius: 28,
+    borderBottomRightRadius: 28,
+  },
+  main: { minHeight: 52 },
   button: {
     minHeight: 48,
-    paddingHorizontal: 16,
+    paddingHorizontal: 20,
     paddingVertical: 10,
     borderWidth: 1,
-    borderRadius: 10,
+    borderRadius: 26,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
   },
   quiet: { paddingHorizontal: 8 },
-  chip: {
-    minHeight: 44,
-    minWidth: 44,
-    paddingHorizontal: 14,
-    borderWidth: 1,
-    borderRadius: 10,
-    justifyContent: 'center',
-  },
+  chip: { minHeight: 44, minWidth: 44, paddingHorizontal: 16, borderRadius: 22, justifyContent: 'center' },
   chipText: { fontSize: 15, textAlign: 'center' },
   check: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 48 },
-  box: { width: 26, height: 26, borderRadius: 6, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
+  box: { width: 28, height: 28, borderRadius: 14, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   square: { width: 48, paddingHorizontal: 0 },
   value: { minWidth: 56, textAlign: 'center', fontVariant: ['tabular-nums'] },
   bar: { height: 8, borderRadius: 4, overflow: 'hidden' },

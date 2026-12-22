@@ -1,4 +1,5 @@
 import { Tabs } from 'expo-router/tabs';
+import { StyleSheet, View } from 'react-native';
 import { Icon } from '@/components/ui';
 import { useColors } from '@/theme';
 
@@ -16,19 +17,30 @@ export default function TabLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: c.link,
+        tabBarActiveTintColor: c.onHeader,
         tabBarInactiveTintColor: c.muted,
-        tabBarStyle: { backgroundColor: c.ground, borderColor: c.line, height: 60 },
-        tabBarLabelStyle: { fontFamily: 'Figtree-SemiBold', fontSize: 12 },
+        tabBarStyle: { backgroundColor: c.ground, borderColor: c.line, height: 66, paddingTop: 6 },
+        tabBarLabelStyle: { fontFamily: 'Onest-SemiBold', fontSize: 12 },
       }}
     >
       {TABS.map(([name, title, icon]) => (
         <Tabs.Screen
           key={name}
           name={name}
-          options={{ title, tabBarIcon: ({ color }) => <Icon name={{ web: icon }} color={String(color)} size={24} /> }}
+          options={{
+            title,
+            tabBarIcon: ({ color, focused }) => (
+              <View style={[own.icon, focused && { backgroundColor: c.header }]}>
+                <Icon name={{ web: icon }} color={String(color)} size={22} />
+              </View>
+            ),
+          }}
         />
       ))}
     </Tabs>
   );
 }
+
+const own = StyleSheet.create({
+  icon: { width: 56, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
+});

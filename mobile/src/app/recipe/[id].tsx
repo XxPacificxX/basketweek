@@ -30,7 +30,7 @@ export default function RecipeScreen() {
         options={{
           headerRight: () => (
             <Button
-              kind="quiet"
+              kind="headerAction"
               label={saved ? 'Saved' : 'Save'}
               accessibilityLabel={saved ? 'Remove favorite' : 'Save as favorite'}
               icon={{ ios: saved ? 'heart.fill' : 'heart', android: 'favorite', web: 'favorite' }}
@@ -42,7 +42,8 @@ export default function RecipeScreen() {
           ),
         }}
       />
-      <View style={[own.picture, { backgroundColor: c.soft }]}>
+      <View style={own.picture}>
+        <View style={[own.field, { backgroundColor: c.header }]} />
         <Plate recipe={recipe} size={220} />
       </View>
       <View style={own.head}>
@@ -104,6 +105,16 @@ export default function RecipeScreen() {
 }
 
 const own = StyleSheet.create({
-  picture: { borderRadius: 18, padding: 16, alignItems: 'center' },
+  // The plate hangs over the lower edge of the header color. The large top offset covers the bounce on iPhones.
+  picture: { alignItems: 'center' },
+  field: {
+    position: 'absolute',
+    top: -416,
+    bottom: 100,
+    left: -16,
+    right: -16,
+    borderBottomLeftRadius: 28,
+    borderBottomRightRadius: 28,
+  },
   head: { gap: 8 },
 });

@@ -68,20 +68,20 @@ export default function Shopping() {
         ListHeaderComponent={
           <View>
             <Band>
-              <T color={c.onBeet} kind="label">
+              <T color={c.onHeader} kind="label">
                 Estimated total
               </T>
-              <T kind="total" color={c.onBeet}>
+              <T kind="total" color={c.onHeader}>
                 {money(total)}
               </T>
-              <T kind="small" color={c.onBeetMuted}>
+              <T kind="small" color={c.onHeaderMuted}>
                 Whole packs for {state.people} {state.people === 1 ? 'person' : 'people'}, using US average prices from
                 November 2026 for some items, our own rough estimates for the rest, and any prices you add. Store prices
                 will differ.{state.extras.length > 0 && ' Your extras are not included.'}
               </T>
               <View style={styles.wrap}>
                 <Button kind="main" label="Share list" disabled={!count} onPress={share} style={styles.flex} />
-                <Button kind="onBeet" label="About prices" onPress={() => router.push('/about')} />
+                <Button kind="onHeader" label="About prices" onPress={() => router.push('/about')} />
               </View>
             </Band>
             <View style={own.top}>
@@ -195,7 +195,7 @@ export default function Shopping() {
 const own = StyleSheet.create({
   list: { paddingBottom: 32 },
   top: { padding: 16, gap: 8 },
-  empty: { padding: 20, borderRadius: 10, gap: 12 },
+  empty: { padding: 20, borderRadius: 28, gap: 12 },
   section: { paddingHorizontal: 16, paddingTop: 14, paddingBottom: 6 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 4, borderTopWidth: 1, marginHorizontal: 16 },
   tick: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 60, paddingVertical: 8 },

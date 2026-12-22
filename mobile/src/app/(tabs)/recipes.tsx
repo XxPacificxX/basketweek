@@ -38,7 +38,7 @@ export default function Recipes() {
         ListHeaderComponent={
           <View style={own.header}>
             <Band>
-              <T kind="title" color={c.onBeet}>
+              <T kind="title" color={c.onHeader}>
                 Recipes
               </T>
               <Input
@@ -46,11 +46,13 @@ export default function Recipes() {
                 placeholder="Search meals or ingredients"
                 value={query}
                 onChangeText={setQuery}
+                style={{ borderColor: c.ground }}
               />
             </Band>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={own.filters}>
+              <Chip label="All" on={slot === null} onPress={() => setSlot(null)} />
               {SLOTS.map((name, i) => (
-                <Chip key={name} label={name} on={slot === i} onPress={() => setSlot(slot === i ? null : i)} />
+                <Chip key={name} label={name} on={slot === i} onPress={() => setSlot(i)} />
               ))}
             </ScrollView>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={own.filters}>
@@ -104,6 +106,6 @@ const own = StyleSheet.create({
   filters: { gap: 8, paddingHorizontal: 16 },
   count: { paddingHorizontal: 16 },
   // Half the row, so a single card on the last row does not stretch.
-  card: { flex: 1, maxWidth: '49%', borderRadius: 10, padding: 12, alignItems: 'center', gap: 8 },
+  card: { flex: 1, maxWidth: '49%', borderRadius: 28, padding: 14, alignItems: 'center', gap: 8 },
   cardText: { alignSelf: 'stretch', gap: 2 },
 });

@@ -98,5 +98,5 @@ const own = StyleSheet.create({
   steps: { gap: 12 },
   step: { flexDirection: 'row', gap: 12 },
   number: { width: 20, lineHeight: 24 },
-  tile: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 10, borderRadius: 10, minHeight: 84 },
+  tile: { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 10, borderRadius: 28, minHeight: 84 },
 });

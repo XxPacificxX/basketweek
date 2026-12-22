@@ -5,7 +5,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { RECIPE_BY_ID } from '@shared/lib/recipes';
 import { Allergens, Ingredients } from '@/components/recipe';
-import { Bar, Button, T, styles } from '@/components/ui';
+import { Bar, Button, Plate, T, styles } from '@/components/ui';
 import { useColors } from '@/theme';
 
 /** One step at a time in large text, with the screen kept on. */
@@ -20,18 +20,19 @@ export default function Cook() {
   const last = recipe.steps.length;
 
   return (
-    <View style={[styles.flex, { backgroundColor: c.ground, paddingTop: top + 8, paddingBottom: bottom + 12 }]}>
-      <View style={own.head}>
-        <View style={styles.row}>
-          <T kind="label" style={styles.flex}>
-            {recipe.name}
-          </T>
-          <Button kind="quiet" label="Close" onPress={() => router.back()} />
-        </View>
-        <Bar share={step / last} />
-        <T kind="small">{step === 0 ? 'Get everything ready' : `Step ${step} of ${last}`}</T>
+    <View style={[styles.flex, { backgroundColor: c.ground, paddingBottom: bottom + 12 }]}>
+      <View style={[own.head, { backgroundColor: c.header, paddingTop: top + 12 }]}>
+        <Button kind="onHeader" label="Close" onPress={() => router.back()} />
+        <T kind="label" color={c.onHeader} style={own.count}>
+          {step === 0 ? 'Get everything ready' : `Step ${step} of ${last}`}
+        </T>
       </View>
       <ScrollView key={step} style={styles.flex} contentContainerStyle={own.body}>
+        <View style={own.picture}>
+          <View style={[own.field, { backgroundColor: c.header }]} />
+          <Plate recipe={recipe} size={step === 0 ? 120 : 200} />
+        </View>
+        <T kind="small">{recipe.name}</T>
         {step === 0 ? (
           <>
             <T kind="heading">Ingredients</T>
@@ -41,6 +42,7 @@ export default function Cook() {
         ) : (
           <T kind="step">{recipe.steps[step - 1]}</T>
         )}
+        <Bar share={step / last} />
       </ScrollView>
       <View style={[styles.row, own.foot]}>
         {step > 0 && <Button label="Back" style={styles.flex} onPress={() => setStep(step - 1)} />}
@@ -56,8 +58,19 @@ export default function Cook() {
 }
 
 const own = StyleSheet.create({
-  head: { paddingHorizontal: 16, gap: 8 },
-  body: { padding: 16, gap: 16 },
+  head: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 20, paddingBottom: 12 },
+  count: { flex: 1, textAlign: 'right' },
+  picture: { alignItems: 'center' },
+  field: {
+    position: 'absolute',
+    top: -416,
+    bottom: '25%',
+    left: -20,
+    right: -20,
+    borderBottomLeftRadius: 28,
+    borderBottomRightRadius: 28,
+  },
+  body: { paddingHorizontal: 20, paddingBottom: 20, gap: 16 },
   foot: { paddingHorizontal: 16, paddingTop: 12 },
   next: { flex: 2, minHeight: 60 },
 });
