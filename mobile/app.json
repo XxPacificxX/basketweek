@@ -30,7 +30,10 @@
     "web": { "output": "single" },
     "plugins": [
       "expo-router",
-      ["expo-splash-screen", { "backgroundColor": "#8a1246", "image": "./assets/images/splash.png", "imageWidth": 110 }],
+      [
+        "expo-splash-screen",
+        { "backgroundColor": "#8a1246", "image": "./assets/images/splash.png", "imageWidth": 110 }
+      ],
       ["expo-notifications", { "icon": "./assets/images/notification.png", "color": "#8a1246" }],
       [
         "expo-font",

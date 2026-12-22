@@ -34,6 +34,4 @@ export const listText = (items: string[]) =>
   items.length < 3 ? items.join(' and ') : `${items.slice(0, -1).join(', ')}, and ${items[items.length - 1]}`;
 
 export const allergenText = (recipe: Recipe) =>
-  recipe.contains.length
-    ? `Contains ${listText(recipe.contains)}.`
-    : 'No major allergens listed in these ingredients.';
+  recipe.contains.length ? `Contains ${listText(recipe.contains)}.` : 'No major allergens listed in these ingredients.';
