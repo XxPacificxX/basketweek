@@ -26,7 +26,7 @@ Everything a person enters stays in their browser. There is no server, account o
 
 ## Before launch
 
-- Replace the estimated calories in `src/data/ingredients.ts` with USDA FoodData Central values.
-- Replace the estimated prices with sourced ones where possible, and update the date on the shopping list and `/about`.
+- Check the prices in `src/data/ingredients.ts` that are not marked `bls`. They are rough estimates.
+- When prices change, update the dates on the shopping list and `/about`.
 - Cook and check every recipe.
 - Have the privacy page and the store links reviewed.

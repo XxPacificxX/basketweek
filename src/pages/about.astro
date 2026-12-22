@@ -1,15 +1,20 @@
 ---
+import { INGREDIENTS } from '../data/ingredients';
 import Base from '../layouts/Base.astro';
+
+const total = Object.keys(INGREDIENTS).length;
+const official = Object.values(INGREDIENTS).filter((item) => item.priceSource === 'bls');
+const officialNames = new Intl.ListFormat('en-US').format(official.map((item) => item.name.toLowerCase()));
 ---
 
 <Base title="How the numbers work" description="Where Basketweek's calories, prices and allergen lists come from, and what they cannot tell you.">
   <div class="prose">
     <h1>How the numbers work</h1>
     <h2>Calories</h2>
-    <p>Each recipe adds up typical calories for its ingredients. Brands, sizes and cooking change the real figure, so treat every number as an estimate.</p>
+    <p>Each recipe adds up the calories in its ingredients, using food data from <a href="https://fdc.nal.usda.gov/">USDA FoodData Central</a>. Oat milk is the one exception and uses a typical label value. Brands, sizes and cooking change the real figure, so treat every number as an estimate.</p>
     <p>You choose your own target. Basketweek does not suggest one, and it never suggests a day below 1,200 calories. Calorie plans are for adults 18 and over. They are not suitable in pregnancy or for anyone with an eating disorder. Talk to a doctor or dietitian if you have a health condition or want to eat less than 1,500 calories a day.</p>
     <h2>Prices</h2>
-    <p>The estimated total uses our own rough prices for common pack sizes, set in December 2026. They are not live prices from any store. You can replace any of them with a price you saw, and it stays in your browser.</p>
+    <p>{official.length} prices are US averages for November 2026 from the <a href="https://www.bls.gov/cpi/factsheets/average-prices.htm">Bureau of Labor Statistics</a>, converted to common pack sizes: {officialNames}. The other {total - official.length} are our own rough estimates from December 2026. None of them are live prices from a store. You can replace any of them with a price you saw, and it stays in your browser.</p>
     <p>Links to stores open a search on that store's website. Basketweek is not connected to or endorsed by those stores.</p>
     <h2>Allergens</h2>
     <p>Recipes list the nine major US food allergens found in their usual ingredients: milk, eggs, fish, crustacean shellfish, tree nuts, peanuts, wheat, soybeans and sesame. Products vary and may contain traces, so always read the label.</p>

@@ -2,11 +2,16 @@ export interface Ingredient {
   name: string;
   /** Empty for things counted whole, such as onions. */
   unit: string;
-  kcal: number;
+  /** Weight of one unit. */
   grams: number;
+  kcalPer100g: number;
+  /** The matching food in USDA FoodData Central. */
+  fdcId?: number;
   pack: number;
   packLabel: string;
   price: number;
+  /** Set when the price comes from the Bureau of Labor Statistics. */
+  priceSource?: 'bls';
   aisle: string;
   allergens: string[];
 }

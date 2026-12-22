@@ -25,6 +25,24 @@ describe('data', () => {
     }
   });
 
+  it('has a USDA source for every ingredient except oat milk', () => {
+    const missing = Object.keys(INGREDIENTS).filter((key) => !INGREDIENTS[key].fdcId);
+    expect(missing).toEqual(['oatmilk']);
+  });
+
+  it('gives every recipe a believable calorie count', () => {
+    const range = [
+      [300, 650],
+      [350, 700],
+      [450, 850],
+      [80, 350],
+    ];
+    for (const r of RECIPES) {
+      expect(r.kcal, r.id).toBeGreaterThanOrEqual(range[r.slot][0]);
+      expect(r.kcal, r.id).toBeLessThanOrEqual(range[r.slot][1]);
+    }
+  });
+
   it('never marks a recipe with animal products as vegan or meat as vegetarian', () => {
     const meat = ['chicken', 'salmon', 'beef', 'turkey', 'shrimp', 'tuna'];
     for (const recipe of RECIPES) {

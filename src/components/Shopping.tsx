@@ -193,8 +193,9 @@ export default function Shopping() {
           <span>Estimated total</span>
           <strong>{money(total)}</strong>
           <p>
-            Buying whole packs, based on our rough price estimates from December 2026 and any prices you add. Store
-            prices will differ.{state.extras.length > 0 && ' Your extras are not included.'}
+            Buying whole packs, using US average prices from November 2026 for some items, our own rough estimates for
+            the rest, and any prices you add. Store prices will differ. <a href="/about">Where prices come from</a>.
+            {state.extras.length > 0 && ' Your extras are not included.'}
           </p>
           <label class="field no-print">
             See prices at a store
@@ -243,7 +244,7 @@ function PriceDialog({
   onClose: () => void;
   onSaved: () => void;
 }) {
-  const { name, packLabel, price } = INGREDIENTS[item];
+  const { name, packLabel, price, priceSource } = INGREDIENTS[item];
   const own = state.prices[item];
   const [value, setValue] = useState(packPrice(item, state).toFixed(2));
   const [store, setStore] = useState(own?.store ?? '');
@@ -263,7 +264,8 @@ function PriceDialog({
       >
         <h2>{name}</h2>
         <p class="muted">
-          Price for one{packLabel && ` ${packLabel}`}. Our estimate is {money(price)}.
+          Price for one{packLabel && ` ${packLabel}`}.{' '}
+          {priceSource === 'bls' ? 'The US average was about' : 'Our rough estimate is'} {money(price)}.
         </p>
         <div class="buttons">
           <label class="field">
@@ -289,7 +291,7 @@ function PriceDialog({
           <button class="main">Save price</button>
           {own && (
             <button type="button" onClick={() => finish((d) => void delete d.prices[item])}>
-              Use our estimate
+              Use the starting price
             </button>
           )}
           <button type="button" onClick={onClose}>

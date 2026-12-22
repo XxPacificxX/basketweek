@@ -618,6 +618,9 @@ ol li {
   line-height: 1;
   font-weight: 800;
 }
+.estimate a {
+  color: #fff;
+}
 .estimate p {
   color: var(--on-beet);
   font-size: 15px;
@@ -730,6 +733,9 @@ ol li {
     background: none;
     color: #000;
     padding: 0;
+  }
+  .estimate a {
+    color: #fff;
   }
   .estimate p {
     color: #000;

@@ -7,11 +7,14 @@ export const SLOTS = ['Breakfast', 'Lunch', 'Dinner', 'Snack'];
 export const DIETS = ['Everything', 'Vegetarian', 'Vegan'];
 export const ALLERGENS = ['milk', 'eggs', 'fish', 'shellfish', 'tree nuts', 'peanuts', 'wheat', 'soybeans', 'sesame'];
 
+/** Calories in one unit of an ingredient. */
+export const ingredientCalories = (key: string) => (INGREDIENTS[key].kcalPer100g * INGREDIENTS[key].grams) / 100;
+
 export const RECIPES: Recipe[] = RECIPE_SOURCES.map((recipe) => {
   const parts = Object.entries(recipe.ingredients);
   return {
     ...recipe,
-    kcal: Math.round(parts.reduce((sum, [key, amount]) => sum + INGREDIENTS[key].kcal * amount, 0)),
+    kcal: Math.round(parts.reduce((sum, [key, amount]) => sum + ingredientCalories(key) * amount, 0)),
     contains: ALLERGENS.filter((a) => parts.some(([key]) => INGREDIENTS[key].allergens.includes(a))),
   };
 });
