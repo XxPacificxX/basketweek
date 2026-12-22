@@ -1,19 +1,21 @@
 :root {
   color-scheme: light dark;
-  --ground: light-dark(#ffffff, #1b0f15);
-  --soft: light-dark(#fbf1f5, #291720);
-  --ink: light-dark(#2a0f1c, #f9eaf0);
-  --muted: light-dark(#6f5562, #c3a5b3);
-  --line: light-dark(#ead9e0, #432734);
-  --edge: #94707f;
-  --beet: #8a1246;
-  --on-beet: #ffdbe8;
-  --link: light-dark(#8a1246, #ff9cc2);
-  --leaf: light-dark(#2f7d32, #8fd18f);
-  --sun: #ffd23f;
-  --on-sun: #2a0f1c;
-  --ring: light-dark(#8a1246, #ffd23f);
-  --display: 'Gabarito Variable', 'Figtree Variable', system-ui, sans-serif;
+  --ground: light-dark(#ffffff, #1c110c);
+  --soft: light-dark(#fff3ea, #2b1b13);
+  --ink: light-dark(#33180f, #fdeee3);
+  --muted: light-dark(#77564a, #cfae9d);
+  --line: light-dark(#f2dccd, #4a3226);
+  --edge: #a07563;
+  --band: light-dark(#ffbd8a, #4a2212);
+  --on-band: light-dark(#33180f, #fff1e6);
+  --on-band-muted: light-dark(#6b3a22, #f3c9ac);
+  --link: light-dark(#b0310b, #ffb07a);
+  --leaf: light-dark(#2f6f4e, #8ccfa5);
+  --action: light-dark(#c2380f, #ffb07a);
+  --on-action: light-dark(#ffffff, #33180f);
+  --ring: light-dark(#33180f, #ffffff);
+  --radius: 28px;
+  --display: 'Parkinsans Variable', 'Onest Variable', system-ui, sans-serif;
 }
 * {
   box-sizing: border-box;
@@ -24,7 +26,7 @@ body {
   background: var(--ground);
   color: var(--ink);
   font:
-    17px/1.55 'Figtree Variable',
+    17px/1.55 'Onest Variable',
     system-ui,
     sans-serif;
   overflow-x: clip;
@@ -39,11 +41,11 @@ h3,
 }
 h1 {
   font-size: clamp(32px, 5vw, 44px);
-  font-weight: 800;
+  font-weight: 700;
 }
 h2 {
   font-size: 26px;
-  font-weight: 800;
+  font-weight: 700;
 }
 h3 {
   font-size: 19px;
@@ -100,10 +102,14 @@ select {
   font-weight: 600;
   color: inherit;
   min-height: 44px;
-  border-radius: 10px;
+  border-radius: 999px;
   border: 1px solid var(--edge);
   background: var(--ground);
-  padding: 8px 14px;
+  padding: 8px 18px;
+}
+::placeholder {
+  color: var(--muted);
+  opacity: 1;
 }
 button,
 .button {
@@ -123,9 +129,11 @@ select {
   width: 100%;
 }
 .main {
-  background: var(--sun);
-  color: var(--on-sun);
-  border-color: var(--sun);
+  background: var(--action);
+  color: var(--on-action);
+  border-color: var(--action);
+  min-height: 52px;
+  padding-inline: 24px;
 }
 .quiet {
   border-color: transparent;
@@ -145,7 +153,7 @@ input[type='checkbox'] {
   min-height: 0;
   margin: 0;
   flex: none;
-  accent-color: var(--beet);
+  accent-color: var(--leaf);
 }
 .check {
   display: flex;
@@ -184,33 +192,42 @@ input[type='checkbox'] {
 }
 
 .band {
-  background: var(--beet);
-  color: #fff;
-  --ring: var(--sun);
+  background: var(--band);
+  color: var(--on-band);
+}
+header.band,
+section.band {
+  border-radius: 0 0 40px 40px;
+}
+.joined header.band {
+  border-radius: 0;
 }
 .band p {
-  color: var(--on-beet);
+  color: var(--on-band-muted);
 }
 .band p.strong {
-  color: #fff;
+  color: var(--on-band);
 }
 .band a:not(.button) {
-  color: #fff;
+  color: var(--on-band);
+}
+.band button:not(.main) {
+  background: none;
+  border-color: currentColor;
 }
 .bar-row {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: end;
-  gap: 0 24px;
-  padding-top: 16px;
+  align-items: center;
+  gap: 10px 24px;
+  padding-block: 18px;
 }
-.logo {
-  display: block;
-  padding-bottom: 14px;
-}
+.logo,
 .logo img {
   display: block;
+}
+.logo img {
   width: 210px;
   height: auto;
 }
@@ -221,13 +238,12 @@ nav {
 nav a {
   text-decoration: none;
   font-weight: 600;
-  padding: 12px 16px;
-  border-radius: 12px 12px 0 0;
+  padding: 10px 18px;
+  border-radius: 999px;
 }
 .band nav a[aria-current] {
   background: var(--ground);
   color: var(--ink);
-  --ring: light-dark(#8a1246, #ffd23f);
 }
 footer {
   border-top: 1px solid var(--line);
@@ -297,10 +313,13 @@ footer a {
   gap: 14px;
   margin-top: 14px;
 }
+.cards.four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
 .card {
   background: var(--soft);
   border: 1px solid transparent;
-  border-radius: 10px;
+  border-radius: var(--radius);
   padding: 14px;
   text-decoration: none;
   color: inherit;
@@ -343,13 +362,10 @@ footer a {
 }
 .settings input:not([type='checkbox']),
 .settings select {
-  background: #fff;
-  color: #2a0f1c;
-  border-color: #fff;
-  color-scheme: light;
+  border-color: var(--edge);
 }
 .settings input[type='checkbox'] {
-  accent-color: var(--sun);
+  accent-color: var(--leaf);
 }
 .settings #calories {
   width: 150px;
@@ -391,12 +407,12 @@ summary {
 }
 .today {
   font:
-    600 14px 'Figtree Variable',
+    600 14px 'Onest Variable',
     sans-serif;
-  background: var(--sun);
-  color: var(--on-sun);
-  border-radius: 6px;
-  padding: 2px 7px;
+  background: var(--band);
+  color: var(--on-band);
+  border-radius: 999px;
+  padding: 3px 10px;
   margin-left: 4px;
 }
 .bar {
@@ -428,6 +444,7 @@ summary {
   border-color: transparent;
   line-height: 1.25;
   font-size: 16px;
+  border-radius: var(--radius);
 }
 .tile.empty {
   display: block;
@@ -441,14 +458,14 @@ dialog {
   width: min(640px, calc(100% - 24px));
   max-height: 90dvh;
   overflow: auto;
-  border: 0;
-  border-radius: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
   padding: 0;
   background: var(--ground);
   color: var(--ink);
 }
 dialog::backdrop {
-  background: #1b0f15b3;
+  background: #1c110cb3;
 }
 .dialog-body {
   padding: 20px;
@@ -506,7 +523,7 @@ ol li {
   pointer-events: auto;
   background: var(--ink);
   color: var(--ground);
-  border-radius: 12px;
+  border-radius: var(--radius);
   padding: 6px 8px 6px 16px;
   min-height: 56px;
   display: flex;
@@ -529,7 +546,7 @@ ol li {
   position: sticky;
   top: 24px;
   background: var(--soft);
-  border-radius: 18px;
+  border-radius: var(--radius);
   padding: 24px;
 }
 .facts {
@@ -547,7 +564,7 @@ ol li {
   width: 100%;
   aspect-ratio: 16 / 9;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--radius);
   background: #000;
 }
 .video button {
@@ -621,13 +638,12 @@ ol li {
 .empty-note {
   padding: 24px;
   background: var(--soft);
-  border-radius: 10px;
+  border-radius: var(--radius);
 }
 .estimate {
-  background: var(--beet);
-  color: #fff;
-  --ring: var(--sun);
-  border-radius: 18px;
+  background: var(--band);
+  color: var(--on-band);
+  border-radius: var(--radius);
   padding: 22px;
   display: grid;
   gap: 12px;
@@ -637,25 +653,22 @@ ol li {
 .estimate strong {
   font-size: 48px;
   line-height: 1;
-  font-weight: 800;
+  font-weight: 700;
 }
 .estimate a {
-  color: #fff;
+  color: var(--on-band);
 }
 .estimate p {
-  color: var(--on-beet);
+  color: var(--on-band-muted);
   font-size: 15px;
   margin: 0;
 }
 .estimate button:not(.main) {
   background: none;
-  border-color: #ffffff99;
+  border-color: currentColor;
 }
 .estimate select {
-  background: #fff;
-  color: #2a0f1c;
-  border-color: #fff;
-  color-scheme: light;
+  border-color: var(--edge);
 }
 
 @media (max-width: 1000px) {
@@ -694,25 +707,36 @@ ol li {
 }
 @media (max-width: 600px) {
   body {
-    padding-bottom: 56px;
+    padding-bottom: 60px;
   }
   nav {
     position: fixed;
     inset: auto 0 0;
     z-index: 2;
-    background: var(--beet);
-    gap: 0;
+    background: var(--ground);
+    border-top: 1px solid var(--line);
+    gap: 4px;
+    padding: 6px 8px;
   }
-  nav a {
+  .band nav a {
     flex: 1;
     text-align: center;
-    border-radius: 0;
-    padding: 15px 4px;
+    padding: 9px 4px;
+    color: var(--muted);
+  }
+  .band nav a[aria-current] {
+    background: var(--band);
+    color: var(--on-band);
+  }
+  header.band,
+  section.band {
+    border-radius: 0 0 28px 28px;
   }
   .toast-area {
     bottom: 68px;
   }
-  .cards {
+  .cards,
+  .cards.four {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
@@ -757,7 +781,7 @@ ol li {
     padding: 0;
   }
   .estimate a {
-    color: #fff;
+    color: #000;
   }
   .estimate p {
     color: #000;

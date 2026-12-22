@@ -1,6 +1,6 @@
 // Keeps the site working in stores with poor signal. Pages come from the network first, so updates show
 // right away. Built files have a content hash in their names, so a saved copy never goes stale.
-const CACHE = 'basketweek-1';
+const CACHE = 'basketweek-2';
 const PAGES = ['/', '/plan/', '/recipes/', '/shopping/'];
 
 self.addEventListener('install', (event) => {
@@ -30,7 +30,15 @@ self.addEventListener('install', (event) => {
   );
 });
 
-self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
+self.addEventListener('activate', (event) =>
+  event.waitUntil(
+    (async () => {
+      const old = (await caches.keys()).filter((name) => name.startsWith('basketweek-') && name !== CACHE);
+      await Promise.all(old.map((name) => caches.delete(name)));
+      await self.clients.claim();
+    })(),
+  ),
+);
 
 self.addEventListener('fetch', (event) => {
   const { request } = event;

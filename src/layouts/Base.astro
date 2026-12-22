@@ -1,12 +1,12 @@
 ---
-import '@fontsource-variable/figtree';
-import '@fontsource-variable/gabarito';
+import '@fontsource-variable/onest';
+import '@fontsource-variable/parkinsans';
 import '../styles/site.css';
 
 interface Props {
   title: string;
   description: string;
-  /** Pages that open with a beet band hide the gap under the header. */
+  /** Pages that open with their own color band join it to the header. */
   flush?: boolean;
 }
 const { title, description, flush } = Astro.props;
@@ -27,17 +27,21 @@ const links = [
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta name="theme-color" content="#8a1246" />
+    <meta name="theme-color" content="#ffbd8a" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#4a2212" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/brand/basketweek-favicon.svg" />
     <link rel="apple-touch-icon" href="/brand/basketweek-app-icon-180.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <slot name="head" />
   </head>
-  <body>
+  <body class:list={{ joined: flush }}>
     <a class="skip" href="#content">Skip to content</a>
     <header class="band">
       <div class="wrap bar-row">
-        <a href="/" class="logo"><img src="/brand/basketweek-logo-white.svg" alt="Basketweek" width="492" height="80" /></a>
+        <a href="/" class="logo"><picture>
+            <source srcset="/brand/basketweek-logo-light.svg" media="(prefers-color-scheme: dark)" />
+            <img src="/brand/basketweek-logo-on-apricot.svg" alt="Basketweek" width="545" height="84" />
+          </picture></a>
         <nav aria-label="Main">
           {links.map(([href, label]) => <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>)}
         </nav>

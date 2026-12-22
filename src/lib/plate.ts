@@ -16,7 +16,7 @@ export function plateSvg(recipe: Pick<Recipe, 'id' | 'colors'>): string {
     food +=
       i % 3 === 2
         ? `<ellipse cx="${n(x)}" cy="${n(y)}" rx="${n(size + 1)}" ry="${n(size * 0.55)}" fill="${second}" transform="rotate(${n(random() * 180)} ${n(x)} ${n(y)})"/>`
-        : `<circle cx="${n(x)}" cy="${n(y)}" r="${n(size)}" fill="${i % 2 ? first : second}"/><circle cx="${n(x - 1.5)}" cy="${n(y - 1.5)}" r="${n(size * 0.45)}" fill="#fff" fill-opacity=".2"/>`;
+        : `<circle cx="${n(x)}" cy="${n(y)}" r="${n(size)}" fill="${i % 2 ? first : second}"/>`;
   }
-  return `<svg class="plate" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#e3d3da"/><circle cx="50" cy="50" r="45.5" fill="#fff"/><circle cx="50" cy="50" r="38" fill="#eadfe4"/><circle cx="50" cy="51" r="36" fill="${base}"/>${food}</svg>`;
+  return `<svg class="plate" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#fff" stroke="#f2dccd" stroke-width="1"/><circle cx="50" cy="50" r="37" fill="${base}"/>${food}</svg>`;
 }
