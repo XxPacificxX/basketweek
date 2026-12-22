@@ -17,9 +17,10 @@ npm run build    # type check, then build the site into dist/
 ## How it is organized
 
 - `src/data/` holds the ingredients and recipes. Amounts are for one serving.
-- `src/lib/` holds the planning, shopping list and saved data logic. It has no page code, so a phone app can reuse it.
+- `src/lib/` holds the planning, shopping list and saved data logic. It has no page code, and the phone app reuses it.
 - `src/components/` holds the interactive parts, built with Preact.
 - `src/pages/` holds the pages, built with Astro. Each recipe gets its own page.
+- `mobile/` holds the iPhone and Android app. See its own README.
 - `public/sw.js` keeps the site working offline.
 
 Everything a person enters stays in their browser. There is no server, account or tracking.

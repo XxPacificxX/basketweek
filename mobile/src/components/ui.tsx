@@ -1,0 +1,288 @@
+import { SymbolView, type SymbolViewProps } from 'expo-symbols';
+import type { ReactNode } from 'react';
+import {
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+  type PressableProps,
+  type StyleProp,
+  type TextProps,
+  type TextStyle,
+  type ViewStyle,
+} from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SvgXml } from 'react-native-svg';
+import { plateSvg } from '@shared/lib/plate';
+import type { Recipe } from '@shared/lib/types';
+import { useColors } from '@/theme';
+
+const TEXT = StyleSheet.create({
+  title: { fontFamily: 'Gabarito-ExtraBold', fontSize: 32, lineHeight: 36 },
+  heading: { fontFamily: 'Gabarito-Bold', fontSize: 22, lineHeight: 27 },
+  total: { fontFamily: 'Gabarito-ExtraBold', fontSize: 46, lineHeight: 50, fontVariant: ['tabular-nums'] },
+  body: { fontFamily: 'Figtree-Regular', fontSize: 16, lineHeight: 24 },
+  label: { fontFamily: 'Figtree-SemiBold', fontSize: 16, lineHeight: 20 },
+  small: { fontFamily: 'Figtree-Medium', fontSize: 14, lineHeight: 20 },
+  step: { fontFamily: 'Figtree-Medium', fontSize: 26, lineHeight: 36 },
+});
+
+export function T({
+  kind = 'body',
+  color,
+  style,
+  ...props
+}: TextProps & { kind?: keyof typeof TEXT; color?: string; style?: StyleProp<TextStyle> }) {
+  const c = useColors();
+  const heading = kind === 'title' || kind === 'heading';
+  return (
+    <Text
+      accessibilityRole={heading ? 'header' : undefined}
+      {...props}
+      style={[TEXT[kind], { color: color ?? (kind === 'small' ? c.muted : c.ink) }, style]}
+    />
+  );
+}
+
+export type IconName = SymbolViewProps['name'];
+export const Icon = ({ name, color, size = 22 }: { name: IconName; color: string; size?: number }) => (
+  <SymbolView name={name} tintColor={color} size={size} />
+);
+
+interface ButtonProps extends Omit<PressableProps, 'style' | 'children'> {
+  label: string;
+  /** main: the one yellow action on a screen. onBeet: an outline on the beet color. */
+  kind?: 'main' | 'plain' | 'quiet' | 'onBeet';
+  icon?: IconName;
+  style?: StyleProp<ViewStyle>;
+}
+
+export function Button({ label, kind = 'plain', icon, style, disabled, ...props }: ButtonProps) {
+  const c = useColors();
+  const look = {
+    main: { backgroundColor: c.sun, borderColor: c.sun, color: c.onSun },
+    plain: { backgroundColor: c.ground, borderColor: c.edge, color: c.ink },
+    quiet: { backgroundColor: 'transparent', borderColor: 'transparent', color: c.link },
+    onBeet: { backgroundColor: 'transparent', borderColor: c.onBeetMuted, color: c.onBeet },
+  }[kind];
+  const { color, ...box } = look;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ disabled: !!disabled }}
+      disabled={disabled}
+      {...props}
+      style={({ pressed }) => [
+        styles.button,
+        box,
+        kind === 'quiet' && styles.quiet,
+        (pressed || disabled) && styles.faded,
+        style,
+      ]}
+    >
+      {icon && <Icon name={icon} color={color} size={20} />}
+      <T kind="label" color={color} style={styles.center}>
+        {label}
+      </T>
+    </Pressable>
+  );
+}
+
+/** A small button that stays on or off. */
+export function Chip({ label, on, onPress, hint }: { label: string; on: boolean; onPress: () => void; hint?: string }) {
+  const c = useColors();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ selected: on }}
+      accessibilityLabel={hint}
+      onPress={onPress}
+      style={({ pressed }) => [
+        styles.chip,
+        { backgroundColor: on ? c.beet : c.ground, borderColor: on ? c.beet : c.edge },
+        pressed && styles.faded,
+      ]}
+    >
+      <T kind="label" color={on ? c.onBeet : c.ink} style={styles.chipText}>
+        {label}
+      </T>
+    </Pressable>
+  );
+}
+
+export const Chips = ({ children }: { children: ReactNode }) => <View style={styles.wrap}>{children}</View>;
+
+export function CheckBox({ on }: { on: boolean }) {
+  const c = useColors();
+  return (
+    <View style={[styles.box, { borderColor: on ? c.beet : c.edge, backgroundColor: on ? c.beet : c.ground }]}>
+      {on && <Icon name={{ ios: 'checkmark', android: 'check', web: 'check' }} color={c.onBeet} size={16} />}
+    </View>
+  );
+}
+
+export function Check({
+  label,
+  checked,
+  onChange,
+}: {
+  label: string;
+  checked: boolean;
+  onChange: (on: boolean) => void;
+}) {
+  return (
+    <Pressable
+      accessibilityRole="checkbox"
+      accessibilityState={{ checked }}
+      onPress={() => onChange(!checked)}
+      style={styles.check}
+    >
+      <CheckBox on={checked} />
+      <T kind="label" style={styles.flex}>
+        {label}
+      </T>
+    </Pressable>
+  );
+}
+
+export function Stepper({
+  label,
+  value,
+  text,
+  onStep,
+  canLower,
+  canRaise,
+}: {
+  label: string;
+  value: string;
+  /** Read aloud in place of the value when the value alone is unclear. */
+  text?: string;
+  onStep: (direction: 1 | -1) => void;
+  canLower: boolean;
+  canRaise: boolean;
+}) {
+  return (
+    <View style={styles.row}>
+      <T kind="label" style={styles.flex}>
+        {label}
+      </T>
+      <Button
+        label="−"
+        accessibilityLabel={`Lower ${label}`}
+        disabled={!canLower}
+        onPress={() => onStep(-1)}
+        style={styles.square}
+      />
+      <T kind="label" accessibilityLabel={text} accessibilityLiveRegion="polite" style={styles.value}>
+        {value}
+      </T>
+      <Button
+        label="+"
+        accessibilityLabel={`Raise ${label}`}
+        disabled={!canRaise}
+        onPress={() => onStep(1)}
+        style={styles.square}
+      />
+    </View>
+  );
+}
+
+export function Bar({ share }: { share: number }) {
+  const c = useColors();
+  return (
+    <View style={[styles.bar, { backgroundColor: c.line }]}>
+      <View style={{ height: 8, width: `${Math.min(100, share * 100)}%`, backgroundColor: c.leaf }} />
+    </View>
+  );
+}
+
+export const Plate = ({ recipe, size }: { recipe: Recipe; size: number }) => (
+  <View aria-hidden importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+    <SvgXml xml={plateSvg(recipe)} width={size} height={size} />
+  </View>
+);
+
+const isIos = Platform.OS === 'ios';
+
+/**
+ * Wraps a scrolling view. Moves it above the keyboard on Android, which iPhones do by themselves. With band, the
+ * phone's status bar stays on the beet color while the page scrolls.
+ */
+export function Frame({ band, children }: { band?: boolean; children: ReactNode }) {
+  const c = useColors();
+  const { top } = useSafeAreaInsets();
+  return (
+    <KeyboardAvoidingView style={styles.flex} behavior="padding" enabled={Platform.OS === 'android'}>
+      {children}
+      {band && <View style={[styles.strip, { height: top, backgroundColor: c.beet }]} />}
+    </KeyboardAvoidingView>
+  );
+}
+
+/** The scrolling page used by every screen without a list. */
+export function Page({ children, top }: { children: ReactNode; top?: ReactNode }) {
+  const c = useColors();
+  const { bottom } = useSafeAreaInsets();
+  return (
+    <Frame band={!!top}>
+      <ScrollView
+        style={{ backgroundColor: c.ground }}
+        // Tabs and iPhones already keep content clear of the bottom edge.
+        contentContainerStyle={{ paddingBottom: top || isIos ? 24 : bottom + 24 }}
+        contentInsetAdjustmentBehavior="automatic"
+        keyboardShouldPersistTaps="handled"
+        automaticallyAdjustKeyboardInsets
+      >
+        {top}
+        <View style={styles.page}>{children}</View>
+      </ScrollView>
+    </Frame>
+  );
+}
+
+/** The beet block at the top of each tab. iPhones move it below the status bar by themselves. */
+export function Band({ children }: { children: ReactNode }) {
+  const c = useColors();
+  const { top } = useSafeAreaInsets();
+  return <View style={[styles.band, { backgroundColor: c.beet, paddingTop: isIos ? 16 : top + 16 }]}>{children}</View>;
+}
+
+export const styles = StyleSheet.create({
+  flex: { flex: 1 },
+  strip: { position: 'absolute', top: 0, left: 0, right: 0 },
+  center: { textAlign: 'center' },
+  faded: { opacity: 0.55 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  page: { padding: 16, gap: 16 },
+  band: { paddingHorizontal: 16, paddingBottom: 16, gap: 12 },
+  button: {
+    minHeight: 48,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    borderWidth: 1,
+    borderRadius: 10,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+  },
+  quiet: { paddingHorizontal: 8 },
+  chip: {
+    minHeight: 44,
+    minWidth: 44,
+    paddingHorizontal: 14,
+    borderWidth: 1,
+    borderRadius: 10,
+    justifyContent: 'center',
+  },
+  chipText: { fontSize: 15, textAlign: 'center' },
+  check: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 48 },
+  box: { width: 26, height: 26, borderRadius: 6, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
+  square: { width: 48, paddingHorizontal: 0 },
+  value: { minWidth: 56, textAlign: 'center', fontVariant: ['tabular-nums'] },
+  bar: { height: 8, borderRadius: 4, overflow: 'hidden' },
+});
