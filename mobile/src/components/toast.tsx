@@ -37,7 +37,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     <ToastContext value={setMessage}>
       {children}
       {message && (
-        <View pointerEvents="box-none" style={[own.area, { bottom: bottom + 72 }]}>
+        <View pointerEvents="box-none" style={[own.area, { bottom: bottom + 88 }]}>
           <View style={[own.toast, { backgroundColor: c.ink }]}>
             <T kind="label" color={c.ground} style={styles.flex}>
               {message.text}

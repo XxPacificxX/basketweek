@@ -12,6 +12,7 @@ export default function TabLayout() {
       tintColor={c.onHeader}
       iconColor={{ default: c.muted, selected: c.onHeader }}
       labelStyle={{ default: { color: c.muted }, selected: { color: c.ink } }}
+      labelVisibilityMode="labeled"
       disableTransparentOnScrollEdge
     >
       <Trigger name="index">

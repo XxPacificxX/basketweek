@@ -21,8 +21,8 @@ import type { Recipe } from '@shared/lib/types';
 import { useColors } from '@/theme';
 
 const TEXT = StyleSheet.create({
-  title: { fontFamily: 'Parkinsans-Bold', fontSize: 32, lineHeight: 38 },
-  heading: { fontFamily: 'Parkinsans-SemiBold', fontSize: 22, lineHeight: 27 },
+  title: { fontFamily: 'Parkinsans-Bold', fontSize: 32, lineHeight: 42 },
+  heading: { fontFamily: 'Parkinsans-SemiBold', fontSize: 22, lineHeight: 30 },
   total: { fontFamily: 'Parkinsans-Bold', fontSize: 46, lineHeight: 50, fontVariant: ['tabular-nums'] },
   body: { fontFamily: 'Onest-Regular', fontSize: 16, lineHeight: 24 },
   label: { fontFamily: 'Onest-SemiBold', fontSize: 16, lineHeight: 20 },
