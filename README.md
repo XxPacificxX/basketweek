@@ -26,10 +26,16 @@ npm run build    # type check, then build the site into dist/
 - `src/components/` holds the interactive parts, built with Preact.
 - `src/pages/` holds the pages, built with Astro. Each recipe gets its own page.
 - `mobile/` holds the iPhone and Android app. See its own README.
-- `brand/` holds the [brand guide](brand/brand-guide.md), color and type tokens, and every logo file.
+- `brand/` holds the [brand guide](brand/brand-guide.md), color and type tokens, fonts, screens and every logo file.
+- `docs/` holds the [project documents](docs/README.md): the outline, the video list, and the legal and safety findings.
 - `public/sw.js` keeps the site working offline.
 
 Everything a person enters stays in their browser. There is no server, account or tracking.
+
+## Install the Android app
+
+The install file is on the [releases page](https://github.com/XxPacificxX/basketweek/releases). It is a test copy, not a
+Google Play version.
 
 ## Before launch
 
