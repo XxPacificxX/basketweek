@@ -22,7 +22,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const path = usePathname();
   // Undo only covers the latest change, so the message goes away when another change is made or another task opens.
   useEffect(() => {
-    if (/^\/(settings|meal|pick|item|cook)/.test(path)) setMessage(null);
+    if (/^\/(settings|meal|pick|item|cook|scan|food)/.test(path)) setMessage(null);
   }, [path]);
   useEffect(() => {
     if (!message) return;

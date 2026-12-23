@@ -26,6 +26,12 @@ export default function About() {
         disorder. Talk to a doctor or dietitian if you have a health condition or want to eat less than 1,500 calories a
         day.
       </T>
+      <T kind="heading">Food log</T>
+      <T>
+        Scanned foods use the calories printed on US labels, as food companies reported them to USDA by October 2026.
+        The list has about 430,000 products. Some are missing or out of date, so check the calories against your
+        package. US rules let a food have up to 20 percent more calories than its label says.
+      </T>
       <T kind="heading">Prices</T>
       <T>
         {official.length} prices are US averages for November 2026 from the Bureau of Labor Statistics, converted to

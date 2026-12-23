@@ -47,6 +47,27 @@ export interface UserPrice {
   date: string;
 }
 
+/** A packaged food, as its label describes it. */
+export interface Food {
+  name: string;
+  brand: string;
+  /** Calories in one serving. */
+  kcal: number;
+  serving: string;
+}
+
+/** Something eaten. Only the phone app keeps a food log. */
+export interface LogEntry {
+  /** The local date, such as 2026-12-31. */
+  date: string;
+  name: string;
+  /** Calories in one serving. */
+  kcal: number;
+  servings: number;
+  /** Set when a planned meal was logged. */
+  recipe?: string;
+}
+
 export interface State {
   calories: number;
   people: number;
@@ -60,6 +81,9 @@ export interface State {
   prices: Record<string, UserPrice>;
   extras: { text: string; done: boolean }[];
   hideDone: boolean;
+  log: LogEntry[];
+  /** Barcodes the person has used, so they work again without a connection. */
+  products: Record<string, Food>;
 }
 
 export interface Video {

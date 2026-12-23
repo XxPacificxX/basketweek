@@ -5,6 +5,7 @@ import { useColors } from '@/theme';
 
 const TABS = [
   ['index', 'Week', 'calendar_month'],
+  ['today', 'Today', 'checklist'],
   ['recipes', 'Recipes', 'restaurant'],
   ['shopping', 'Shopping', 'shopping_basket'],
   ['more', 'More', 'more_horiz'],
@@ -20,7 +21,8 @@ export default function TabLayout() {
         tabBarActiveTintColor: c.onHeader,
         tabBarInactiveTintColor: c.muted,
         tabBarStyle: { backgroundColor: c.ground, borderColor: c.line, height: 66, paddingTop: 6 },
-        tabBarLabelStyle: { fontFamily: 'Onest-SemiBold', fontSize: 12 },
+        tabBarItemStyle: { paddingHorizontal: 0 },
+        tabBarLabelStyle: { fontFamily: 'Onest-SemiBold', fontSize: 11.5, marginHorizontal: -4 },
       }}
     >
       {TABS.map(([name, title, icon]) => (

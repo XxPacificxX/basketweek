@@ -19,6 +19,10 @@ export default function TabLayout() {
         <Trigger.Icon sf="calendar" md="calendar_month" />
         <Trigger.Label>Week</Trigger.Label>
       </Trigger>
+      <Trigger name="today">
+        <Trigger.Icon sf="checklist" md="checklist" />
+        <Trigger.Label>Today</Trigger.Label>
+      </Trigger>
       <Trigger name="recipes">
         <Trigger.Icon sf="fork.knife" md="restaurant" />
         <Trigger.Label>Recipes</Trigger.Label>

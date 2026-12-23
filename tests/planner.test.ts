@@ -1,7 +1,9 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { INGREDIENTS } from '../src/data/ingredients';
 import { VIDEOS } from '../src/data/videos';
 import { amount, fraction } from '../src/lib/format';
+import { addEntry, foodFile, loggedCalories, productCodes, readFood, recentFoods } from '../src/lib/foods';
 import { MIN_CALORIES, dayCalories, suggestAnother, suggestWeek } from '../src/lib/planner';
 import { ALLERGENS, RECIPES, RECIPE_BY_ID, fits, listText } from '../src/lib/recipes';
 import { AISLES, estimatedTotal, shoppingList } from '../src/lib/shopping';
@@ -157,5 +159,61 @@ describe('format', () => {
     expect(amount('oats', 2)).toBe('2 cups');
     expect(amount('soy', 2)).toBe('2 tbsp');
     expect(amount('onion', 1.5)).toBe('1½');
+  });
+});
+
+describe('food log', () => {
+  it('reads barcodes in every common form and catches typing mistakes', () => {
+    expect(productCodes('028400043892')).toEqual(['28400043892']);
+    expect(productCodes('0028400043892')).toEqual(['28400043892']);
+    expect(productCodes('0 28400 04389 2')).toEqual(['28400043892']);
+    expect(productCodes('04252614')).toEqual(['42100005264']);
+    expect(productCodes('028400043893')).toEqual([]);
+    expect(productCodes('00000000')).toEqual([]);
+    expect(productCodes('12345')).toEqual([]);
+  });
+
+  it('finds a real product and its label calories in the food files', () => {
+    const [code] = productCodes('028400043892');
+    const file = JSON.parse(readFileSync(new URL(`../public/foods/${foodFile(code)}`, import.meta.url), 'utf8'));
+    expect(readFood(file, code)).toEqual({
+      name: 'Original Potato Chips, Original',
+      brand: "Lay's",
+      kcal: 160,
+      serving: '28 g',
+    });
+    expect(readFood(file, 'constructor')).toBeNull();
+    expect(readFood({ '1': ['Soda', '', 140, 355, 'ml', '1 can (355 ml)'] }, '1')?.serving).toBe('1 can (355 ml)');
+    expect(readFood({ '1': ['Bread', '', 80, 43, 'g', '1 slice'] }, '1')?.serving).toBe('1 slice, 43 g');
+  });
+
+  it('has a valid food file for every pair of last digits', () => {
+    for (let i = 0; i < 100; i++) {
+      const name = `${String(i).padStart(2, '0')}.json`;
+      const file = JSON.parse(readFileSync(new URL(`../public/foods/${name}`, import.meta.url), 'utf8'));
+      expect(Object.keys(file).length, name).toBeGreaterThan(1000);
+      for (const [code, [food, , kcal, size]] of Object.entries<any>(file))
+        if (!code.endsWith(name.slice(0, 2)) || !food || !(kcal >= 0 && kcal <= size * 9.3 + 5))
+          throw new Error(`${name}: ${code}`);
+    }
+  });
+
+  it('adds up a day and forgets entries older than a month', () => {
+    const today = new Date(2026, 11, 23);
+    const entry = { date: '2026-12-23', name: 'Oats', kcal: 150, servings: 1.5 };
+    const old = { ...entry, date: '2026-11-01' };
+    const log = addEntry([old, entry], { ...entry, name: 'Egg', kcal: 70, servings: 2 }, today);
+    expect(log).toHaveLength(2);
+    expect(loggedCalories(log, '2026-12-23')).toBe(365);
+    expect(recentFoods([entry, entry, { ...entry, name: 'Chili', recipe: 'x' }])).toEqual([entry]);
+  });
+
+  it('keeps good log entries and drops damaged ones', () => {
+    const entry = { date: '2026-12-23', name: 'Oats', kcal: 150, servings: 2 };
+    const bad = [null, 5, { ...entry, kcal: 'x' }, { ...entry, kcal: -1 }, { ...entry, date: 'today' }];
+    expect(restore({ log: [entry, ...bad] }).log).toEqual([entry]);
+    expect(restore({ products: { '12': { name: 'A', kcal: 5 }, x: 1 } }).products).toEqual({
+      '12': { name: 'A', brand: '', kcal: 5, serving: '' },
+    });
   });
 });

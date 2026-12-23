@@ -38,7 +38,7 @@ export default function RootLayout() {
   });
   // iPhones leave a dark gap above pop-up screens, so the status bar text turns white there.
   const path = usePathname();
-  const lightText = Platform.OS === 'ios' && /^\/(settings|meal|pick|item)/.test(path);
+  const lightText = Platform.OS === 'ios' && /^\/(settings|meal|pick|item|scan|food)/.test(path);
   const ready = loaded && (fonts || !!fontError);
 
   useEffect(() => void load().then(() => setLoaded(true)), []);
@@ -71,6 +71,8 @@ export default function RootLayout() {
         <Stack.Screen name="meal" options={{ title: '', ...popUp }} />
         <Stack.Screen name="pick" options={{ title: '', ...popUp }} />
         <Stack.Screen name="item" options={{ title: '', ...popUp }} />
+        <Stack.Screen name="scan" options={{ title: 'Scan a food', ...popUp }} />
+        <Stack.Screen name="food" options={{ title: '', ...popUp }} />
         <Stack.Screen name="about" options={{ title: 'How the numbers work' }} />
         <Stack.Screen name="privacy" options={{ title: 'Privacy' }} />
       </Stack>

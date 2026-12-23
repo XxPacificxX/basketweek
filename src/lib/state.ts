@@ -1,4 +1,5 @@
 import { INGREDIENTS } from '../data/ingredients';
+import { MAX_FOOD_CALORIES, MAX_SERVINGS } from './foods';
 import { MAX_CALORIES, MIN_CALORIES, PORTIONS, emptyWeek } from './planner';
 import { ALLERGENS, RECIPE_BY_ID } from './recipes';
 import type { Meal, State } from './types';
@@ -16,12 +17,15 @@ export const initialState = (): State => ({
   prices: {},
   extras: [],
   hideDone: false,
+  log: [],
+  products: {},
 });
 
 const isObject = (value: unknown): value is Record<string, any> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 const clamp = (value: unknown, min: number, max: number, fallback: number) =>
   typeof value === 'number' && Number.isFinite(value) ? Math.min(max, Math.max(min, value)) : fallback;
+const isAmount = (value: unknown) => typeof value === 'number' && value >= 0 && value <= MAX_FOOD_CALORIES;
 const flags = (value: unknown, known: Record<string, unknown>) =>
   isObject(value)
     ? Object.fromEntries(
@@ -62,5 +66,26 @@ export function restore(raw: unknown): State {
       ? raw.extras.filter((e) => typeof e?.text === 'string').map((e) => ({ text: e.text, done: e.done === true }))
       : [],
     hideDone: raw.hideDone === true,
+    log: Array.isArray(raw.log)
+      ? raw.log
+          .filter((e) => /^\d{4}-\d\d-\d\d$/.test(e?.date) && typeof e.name === 'string' && isAmount(e.kcal))
+          .map((e) => ({
+            date: e.date,
+            name: e.name,
+            kcal: e.kcal,
+            servings: clamp(e.servings, 0.25, MAX_SERVINGS, 1),
+            ...(Object.hasOwn(RECIPE_BY_ID, e.recipe) ? { recipe: e.recipe } : {}),
+          }))
+      : [],
+    products: isObject(raw.products)
+      ? Object.fromEntries(
+          Object.entries(raw.products)
+            .filter(([code, p]) => /^\d+$/.test(code) && typeof p?.name === 'string' && isAmount(p.kcal))
+            .map(([code, p]) => [
+              code,
+              { name: p.name, brand: String(p.brand ?? ''), kcal: p.kcal, serving: String(p.serving ?? '') },
+            ]),
+        )
+      : {},
   };
 }

@@ -33,6 +33,24 @@ below. Adding accounts or launching outside the US would each need another check
 - **Allergies:** Mark the [nine major allergens](https://www.fda.gov/food/food-labeling-nutrition/food-allergies) on
   every recipe and tell people to check labels. Never call a recipe "allergy safe".
 
+## Food log and barcode scanner
+
+Checked December 23, 2026.
+
+- **Food data:** USDA's [branded food list](https://fdc.nal.usda.gov/download-datasets) is public domain (CC0) and free.
+  [USDA asks for credit](https://fdc.nal.usda.gov/api-guide). We host our own copy, because its live service needs a
+  private key that a phone app cannot keep secret. [Open Food Facts](https://openfoodfacts.github.io/openfoodfacts-server/api)
+  covers more products, but its license has share-alike terms and it gives no assurance that its data is accurate, so we
+  left it out.
+- **Accuracy:** Food companies report the labels to USDA, and some are missing or out of date. By
+  [US law](https://www.law.cornell.edu/cfr/text/21/101.9), a food can have up to 20 percent more calories than its label
+  says. Always show the source and tell people to check the package.
+- **Privacy:** What someone eats may count as health data too, so the log stays on the phone and keeps one month. A
+  lookup asks for a file of thousands of foods, so it does not show which one was scanned. No photo is taken or saved.
+- **Eating too little:** No streaks, praise for low days, "calories left" or warnings for going over. A past day that is
+  logged under 1,200 calories shows a calm note to talk to a doctor or dietitian if it happens often. Every day says that
+  the target is a guide, and to take a break if counting causes worry.
+
 ## App store rules
 
 - **Accounts:** Apple's [developer program](https://developer.apple.com/support/enrollment/) costs $99 a year, and an

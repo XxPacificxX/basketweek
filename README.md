@@ -28,6 +28,7 @@ npm run build    # type check, then build the site into dist/
 - `mobile/` holds the iPhone and Android app. See its own README.
 - `brand/` holds the [brand guide](brand/brand-guide.md), color and type tokens, fonts, screens and every logo file.
 - `docs/` holds the [project documents](docs/README.md): the outline, the video list, and the legal and safety findings.
+- `public/foods/` holds the packaged foods that the phone app looks barcodes up in, made by `scripts/build-foods.mjs`.
 - `public/sw.js` keeps the site working offline.
 
 Everything a person enters stays in their browser. There is no server, account or tracking.
