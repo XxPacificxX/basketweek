@@ -1,6 +1,7 @@
 import { SymbolView, type SymbolViewProps } from 'expo-symbols';
 import type { ReactNode } from 'react';
 import {
+  Animated,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -17,8 +18,11 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { SvgXml } from 'react-native-svg';
 import { plateSvg } from '@shared/lib/plate';
+import { DAYS } from '@shared/lib/recipes';
 import type { Recipe } from '@shared/lib/types';
 import { useColors } from '@/theme';
+import { useProgress } from './motion';
+import { Switch } from './switch';
 
 const TEXT = StyleSheet.create({
   title: { fontFamily: 'Parkinsans-Bold', fontSize: 32, lineHeight: 42 },
@@ -113,35 +117,81 @@ export function Chip({ label, on, onPress, hint }: { label: string; on: boolean;
 
 export const Chips = ({ children }: { children: ReactNode }) => <View style={styles.wrap}>{children}</View>;
 
-export function CheckBox({ on }: { on: boolean }) {
+/** The seven days on one line. */
+export function DayPicker({ isOn, onPick }: { isOn: (day: number) => boolean; onPick: (day: number) => void }) {
   const c = useColors();
   return (
-    <View style={[styles.box, { borderColor: on ? c.leaf : c.edge, backgroundColor: on ? c.leaf : c.ground }]}>
-      {on && <Icon name={{ ios: 'checkmark', android: 'check', web: 'check' }} color={c.onLeaf} size={18} />}
+    <View style={styles.days}>
+      {DAYS.map((name, day) => (
+        <Pressable
+          key={name}
+          accessibilityRole="button"
+          accessibilityState={{ selected: isOn(day) }}
+          accessibilityLabel={name}
+          onPress={() => onPick(day)}
+          style={({ pressed }) => [
+            styles.day,
+            { backgroundColor: isOn(day) ? c.ink : c.soft },
+            pressed && styles.faded,
+          ]}
+        >
+          <T kind="small" color={isOn(day) ? c.ground : c.ink} maxFontSizeMultiplier={1.2}>
+            {name.slice(0, 3)}
+          </T>
+        </Pressable>
+      ))}
     </View>
   );
 }
 
-export function Check({
-  label,
-  checked,
-  onChange,
-}: {
-  label: string;
-  checked: boolean;
-  onChange: (on: boolean) => void;
-}) {
+export function CheckBox({ on }: { on: boolean }) {
+  const c = useColors();
+  const progress = useProgress(on);
+  return (
+    <View style={[styles.box, { borderColor: on ? c.leaf : c.edge, backgroundColor: c.ground }]}>
+      <Animated.View
+        style={[styles.fill, { backgroundColor: c.leaf, opacity: progress, transform: [{ scale: progress }] }]}
+      >
+        <Icon name={{ ios: 'checkmark', android: 'check', web: 'check' }} color={c.onLeaf} size={18} />
+      </Animated.View>
+    </View>
+  );
+}
+
+/** A setting that is on or off. */
+export function Toggle({ label, on, onChange }: { label: string; on: boolean; onChange: (on: boolean) => void }) {
   return (
     <Pressable
-      accessibilityRole="checkbox"
-      accessibilityState={{ checked }}
-      onPress={() => onChange(!checked)}
+      accessible
+      accessibilityRole="switch"
+      accessibilityState={{ checked: on }}
+      accessibilityLabel={label}
+      onPress={() => onChange(!on)}
       style={styles.check}
     >
-      <CheckBox on={checked} />
       <T kind="label" style={styles.flex}>
         {label}
       </T>
+      <View pointerEvents="none">
+        <Switch on={on} />
+      </View>
+    </Pressable>
+  );
+}
+
+/** A full-width row that opens another screen. */
+export function LinkRow({ label, onPress }: { label: string; onPress: () => void }) {
+  const c = useColors();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      onPress={onPress}
+      style={({ pressed }) => [styles.link, { borderColor: c.line }, pressed && styles.faded]}
+    >
+      <T kind="label" style={styles.flex}>
+        {label}
+      </T>
+      <Icon name={{ ios: 'chevron.right', android: 'chevron_right', web: 'chevron_right' }} color={c.muted} size={20} />
     </Pressable>
   );
 }
@@ -278,10 +328,17 @@ export const styles = StyleSheet.create({
     gap: 8,
   },
   quiet: { paddingHorizontal: 8 },
+  // Phones keep header buttons clear of the edge by themselves. The browser preview does not.
+  headerEdge: { marginRight: Platform.OS === 'web' ? 8 : 0 },
   chip: { minHeight: 44, minWidth: 44, paddingHorizontal: 16, borderRadius: 22, justifyContent: 'center' },
   chipText: { fontSize: 15, textAlign: 'center' },
   check: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 48 },
   box: { width: 28, height: 28, borderRadius: 14, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
+  fill: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  link: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 56, borderTopWidth: 1 },
+  days: { flexDirection: 'row', gap: 4 },
+  day: { flex: 1, minHeight: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
+  half: { flex: 1, paddingHorizontal: 4 },
   square: { width: 48, paddingHorizontal: 0 },
   value: { minWidth: 56, textAlign: 'center', fontVariant: ['tabular-nums'] },
   bar: { height: 8, borderRadius: 4, overflow: 'hidden' },

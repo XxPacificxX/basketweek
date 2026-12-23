@@ -4,7 +4,7 @@ import { FlatList, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { DAYS, RECIPES, SLOTS, fits, matches } from '@shared/lib/recipes';
 import { Input } from '@/components/field';
-import { RecipeRow } from '@/components/recipe';
+import { RecipeRow, facts } from '@/components/recipe';
 import { useToast } from '@/components/toast';
 import { Frame, T } from '@/components/ui';
 import { update, useStore } from '@/store';
@@ -38,7 +38,7 @@ export default function Pick() {
           renderItem={({ item: r }) => (
             <RecipeRow
               recipe={r}
-              details={`${r.kcal} cal · ${r.minutes} min${state.favorites[r.id] ? ' · Favorite' : ''}`}
+              details={facts(`${r.kcal} cal`, `${r.minutes} min`, !!state.favorites[r.id] && 'Favorite')}
               onPress={() => {
                 const portion = state.week[day].find(Boolean)?.portion ?? 1;
                 update((d) => void (d.week[day][slot] = { id: r.id, portion }));

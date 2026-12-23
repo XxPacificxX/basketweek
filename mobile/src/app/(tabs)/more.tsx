@@ -1,22 +1,26 @@
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Linking, View } from 'react-native';
-import { DAYS } from '@shared/lib/recipes';
-import { Band, Button, Check, Chip, Chips, Page, Stepper, T } from '@/components/ui';
+import { Linking, Platform, View } from 'react-native';
+import { Band, Button, DayPicker, LinkRow, Page, Stepper, T, Toggle } from '@/components/ui';
 import { DEFAULT_REMINDER, hourText, loadReminder, saveReminder, type Reminder } from '@/reminder';
 import { useColors } from '@/theme';
 
 export default function More() {
   const c = useColors();
   const [reminder, setReminder] = useState(DEFAULT_REMINDER);
-  const [problem, setProblem] = useState<'blocked' | 'failed' | null>(null);
+  const [problem, setProblem] = useState<'blocked' | 'failed' | 'browser' | null>(null);
   useEffect(() => void loadReminder().then(setReminder), []);
 
   const change = async (changes: Partial<Reminder>) => {
     const next = { ...reminder, ...changes };
     setReminder(next);
     setProblem(null);
+    // The browser preview has no phone notifications.
+    if (Platform.OS === 'web') {
+      setProblem(next.on ? 'browser' : null);
+      return setReminder({ ...next, on: false });
+    }
     try {
       if (await saveReminder(next)) return;
       setProblem('blocked');
@@ -37,20 +41,10 @@ export default function More() {
       }
     >
       <T kind="heading">Weekly reminder</T>
-      <Check label="Remind me to plan my week" checked={reminder.on} onChange={(on) => change({ on })} />
+      <Toggle label="Remind me to plan my week" on={reminder.on} onChange={(on) => change({ on })} />
       {reminder.on && (
         <>
-          <Chips>
-            {DAYS.map((name, day) => (
-              <Chip
-                key={name}
-                label={name.slice(0, 3)}
-                hint={name}
-                on={reminder.day === day}
-                onPress={() => change({ day })}
-              />
-            ))}
-          </Chips>
+          <DayPicker isOn={(day) => reminder.day === day} onPick={(day) => change({ day })} />
           <Stepper
             label="Time"
             value={hourText(reminder.hour)}
@@ -68,12 +62,13 @@ export default function More() {
           <Button label="Open phone settings" onPress={() => Linking.openSettings()} />
         </>
       )}
+      {problem === 'browser' && <T>Reminders work once the app is installed on your phone.</T>}
       {problem === 'failed' && <T kind="label">The reminder could not be set. Try again.</T>}
 
       <T kind="heading">About Basketweek</T>
-      <View style={{ gap: 8 }}>
-        <Button label="How the numbers work" onPress={() => router.push('/about')} />
-        <Button label="Privacy and your data" onPress={() => router.push('/privacy')} />
+      <View>
+        <LinkRow label="How the numbers work" onPress={() => router.push('/about')} />
+        <LinkRow label="Privacy and your data" onPress={() => router.push('/privacy')} />
       </View>
       <T kind="small">
         Basketweek gives general meal ideas, not medical advice. It is not a medical device and does not diagnose,

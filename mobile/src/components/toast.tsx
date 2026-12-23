@@ -4,6 +4,7 @@ import { AccessibilityInfo, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { subscribe, undo } from '@/store';
 import { useColors } from '@/theme';
+import { SlideIn } from './motion';
 import { Button, T, styles } from './ui';
 
 interface Message {
@@ -38,7 +39,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {children}
       {message && (
         <View pointerEvents="box-none" style={[own.area, { bottom: bottom + 88 }]}>
-          <View style={[own.toast, { backgroundColor: c.ink }]}>
+          <SlideIn key={message.text} y={16} style={[own.toast, { backgroundColor: c.ink }]}>
             <T kind="label" color={c.ground} style={styles.flex}>
               {message.text}
             </T>
@@ -51,7 +52,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                 }}
               />
             )}
-          </View>
+          </SlideIn>
         </View>
       )}
     </ToastContext>

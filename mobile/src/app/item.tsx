@@ -8,7 +8,7 @@ import { STORES } from '@shared/lib/shopping';
 import type { State } from '@shared/lib/types';
 import { Field } from '@/components/field';
 import { useToast } from '@/components/toast';
-import { Button, Check, Page, T, styles } from '@/components/ui';
+import { Button, Page, T, Toggle, styles } from '@/components/ui';
 import { update, useStore } from '@/store';
 
 export default function Item() {
@@ -31,9 +31,9 @@ export default function Item() {
   return (
     <Page>
       <Stack.Screen options={{ title: name }} />
-      <Check
+      <Toggle
         label="I have this already"
-        checked={!!state.haveIt[item]}
+        on={!!state.haveIt[item]}
         onChange={(on) => update((d) => void (d.haveIt[item] = on))}
       />
       <T kind="heading">Price</T>
@@ -70,11 +70,12 @@ export default function Item() {
       />
       {own && <Button label="Use the starting price" onPress={() => finish((d) => void delete d.prices[item])} />}
       <T kind="heading">Look it up at a store</T>
-      <View style={styles.wrap}>
+      <View style={styles.row}>
         {Object.entries(STORES).map(([shop, link]) => (
           <Button
             key={shop}
             label={shop}
+            style={styles.half}
             accessibilityRole="link"
             accessibilityLabel={`Look up ${name} at ${shop}`}
             onPress={() => Linking.openURL(link(name))}

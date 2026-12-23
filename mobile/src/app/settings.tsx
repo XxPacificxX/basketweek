@@ -4,7 +4,7 @@ import { LOW_CALORIES, MAX_CALORIES, MIN_CALORIES } from '@shared/lib/planner';
 import { number } from '@shared/lib/format';
 import { ALLERGENS, DIETS } from '@shared/lib/recipes';
 import { Input } from '@/components/field';
-import { Button, Check, Chip, Chips, Page, Stepper, T, styles } from '@/components/ui';
+import { Button, Chip, Chips, Page, Stepper, T, Toggle, styles } from '@/components/ui';
 import { update, useStore } from '@/store';
 
 const limit = (value: number) => Math.min(MAX_CALORIES, Math.max(MIN_CALORIES, value));
@@ -86,24 +86,29 @@ export default function Settings() {
         </Chips>
       </View>
 
-      <Check
+      <Toggle
         label="Keep grocery cost down"
-        checked={state.lowCost}
+        on={state.lowCost}
         onChange={(on) => update((d) => void (d.lowCost = on))}
       />
 
-      <View>
+      <View style={{ gap: 10 }}>
         <T kind="heading">Foods to avoid</T>
-        {ALLERGENS.map((name) => (
-          <Check
-            key={name}
-            label={name[0].toUpperCase() + name.slice(1)}
-            checked={state.avoid.includes(name)}
-            onChange={(on) =>
-              update((d) => void (d.avoid = ALLERGENS.filter((a) => (a === name ? on : d.avoid.includes(a)))))
-            }
-          />
-        ))}
+        <Chips>
+          {ALLERGENS.map((name) => {
+            const on = state.avoid.includes(name);
+            return (
+              <Chip
+                key={name}
+                label={name[0].toUpperCase() + name.slice(1)}
+                on={on}
+                onPress={() =>
+                  update((d) => void (d.avoid = ALLERGENS.filter((a) => (a === name ? !on : d.avoid.includes(a)))))
+                }
+              />
+            );
+          })}
+        </Chips>
         <T kind="small">
           This leaves out recipes that list these ingredients. It cannot rule out traces, so check every label.
         </T>

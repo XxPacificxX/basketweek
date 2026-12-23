@@ -3,7 +3,8 @@ import { useState } from 'react';
 import { FlatList, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { DIETS, RECIPES, SLOTS, fits, matches } from '@shared/lib/recipes';
 import { Input } from '@/components/field';
-import { Band, Frame, Check, Chip, Plate, T, styles } from '@/components/ui';
+import { facts } from '@/components/recipe';
+import { Band, Frame, Chip, Plate, T, Toggle, styles } from '@/components/ui';
 import { useStore } from '@/store';
 import { useColors } from '@/theme';
 
@@ -64,7 +65,7 @@ export default function Recipes() {
             </ScrollView>
             <View style={own.count}>
               {avoid.length > 0 && (
-                <Check label={`Leave out ${avoid.join(', ')}`} checked={hideAvoided} onChange={setHideAvoided} />
+                <Toggle label={`Leave out ${avoid.join(', ')}`} on={hideAvoided} onChange={setHideAvoided} />
               )}
               <T kind="small">
                 {list.length} {list.length === 1 ? 'recipe' : 'recipes'}
@@ -88,9 +89,7 @@ export default function Recipes() {
             <Plate recipe={r} size={116} />
             <View style={own.cardText}>
               <T kind="label">{r.name}</T>
-              <T kind="small">
-                {SLOTS[r.slot]} · {r.kcal} cal · {r.minutes} min{favorites[r.id] && ' · Favorite'}
-              </T>
+              <T kind="small">{facts(`${r.kcal} cal`, `${r.minutes} min`, !!favorites[r.id] && 'Favorite')}</T>
             </View>
           </Pressable>
         )}

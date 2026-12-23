@@ -7,6 +7,13 @@ import type { Recipe } from '@shared/lib/types';
 import { useColors } from '@/theme';
 import { Button, Plate, T, styles } from './ui';
 
+/** Joins short facts on one line. A fact never splits across two lines. */
+export const facts = (...parts: (string | false)[]) =>
+  parts
+    .filter((part) => part !== false)
+    .map((part) => part.replaceAll(' ', '\u00a0'))
+    .join(' · ');
+
 export function Ingredients({ recipe, servings }: { recipe: Recipe; servings: number }) {
   const c = useColors();
   return (

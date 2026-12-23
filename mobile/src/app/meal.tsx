@@ -3,9 +3,9 @@ import { StyleSheet, View } from 'react-native';
 import { number } from '@shared/lib/format';
 import { PORTIONS, mealCalories, suggestAnother } from '@shared/lib/planner';
 import { DAYS, RECIPE_BY_ID, SLOTS } from '@shared/lib/recipes';
-import { Allergens, Ingredients, Method } from '@/components/recipe';
+import { Allergens, Ingredients, Method, facts } from '@/components/recipe';
 import { useToast } from '@/components/toast';
-import { Button, Check, Page, Plate, Stepper, T, styles } from '@/components/ui';
+import { Button, LinkRow, Page, Plate, Stepper, T, Toggle, styles } from '@/components/ui';
 import { update, useStore } from '@/store';
 
 export default function MealScreen() {
@@ -26,9 +26,7 @@ export default function MealScreen() {
         <Plate recipe={recipe} size={96} />
         <View style={styles.flex}>
           <T kind="heading">{recipe.name}</T>
-          <T kind="small">
-            {number(mealCalories(meal))} calories a person · {recipe.minutes} min
-          </T>
+          <T kind="small">{facts(`${number(mealCalories(meal))} calories a person`, `${recipe.minutes} min`)}</T>
         </View>
       </View>
       <Button
@@ -43,14 +41,15 @@ export default function MealScreen() {
         canRaise={size < PORTIONS.length - 1}
         onStep={(by) => update((d) => void (d.week[day][slot]!.portion = PORTIONS[size + by]))}
       />
-      <Check
-        label="Keep this meal when I suggest a new week"
-        checked={!!meal.kept}
+      <Toggle
+        label="Keep when I suggest a new week"
+        on={!!meal.kept}
         onChange={(on) => update((d) => void (d.week[day][slot]!.kept = on))}
       />
-      <View style={styles.wrap}>
+      <View style={styles.row}>
         <Button
           label="Suggest another"
+          style={styles.half}
           onPress={() => {
             const next = suggestAnother(state, day, slot);
             if (!next) return say({ text: 'No other recipe fits your settings' });
@@ -59,14 +58,10 @@ export default function MealScreen() {
             say({ text: `Swapped for ${RECIPE_BY_ID[next.id].name}`, canUndo: true });
           }}
         />
-        <Button label="Choose another" onPress={() => router.replace({ pathname: '/pick', params: { day, slot } })} />
         <Button
-          label="Remove"
-          onPress={() => {
-            router.back();
-            update((d) => void (d.week[day][slot] = null));
-            say({ text: 'Meal removed', canUndo: true });
-          }}
+          label="Choose another"
+          style={styles.half}
+          onPress={() => router.replace({ pathname: '/pick', params: { day, slot } })}
         />
       </View>
       <T kind="heading">Ingredients for {state.people}</T>
@@ -74,9 +69,18 @@ export default function MealScreen() {
       <T kind="heading">Method</T>
       <Method recipe={recipe} />
       <Allergens recipe={recipe} />
-      <Button
+      <LinkRow
         label="Open recipe page"
         onPress={() => router.replace({ pathname: '/recipe/[id]', params: { id: recipe.id } })}
+      />
+      <Button
+        kind="quiet"
+        label="Remove from week"
+        onPress={() => {
+          router.back();
+          update((d) => void (d.week[day][slot] = null));
+          say({ text: 'Meal removed', canUndo: true });
+        }}
       />
     </Page>
   );

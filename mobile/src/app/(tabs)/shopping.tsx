@@ -6,7 +6,7 @@ import { amount, money } from '@shared/lib/format';
 import { AISLES, shoppingList, type ShoppingItem } from '@shared/lib/shopping';
 import { Input } from '@/components/field';
 import { useToast } from '@/components/toast';
-import { Band, Frame, Bar, Button, Check, CheckBox, T, styles } from '@/components/ui';
+import { Band, Frame, Bar, Button, CheckBox, T, Toggle, styles } from '@/components/ui';
 import { update, useStore } from '@/store';
 import { useColors } from '@/theme';
 
@@ -43,6 +43,7 @@ export default function Shopping() {
     const lines = [...toBuy.map((i) => `${i.name}, ${i.toBuy}`), ...state.extras.map((e) => e.text)];
     try {
       await Share.share({ title: 'Shopping list', message: lines.join('\n') });
+      if (Platform.OS === 'web') say({ text: 'List copied' });
     } catch (error) {
       if (Platform.OS !== 'web' || (error as Error).name !== 'AbortError')
         say({ text: 'The list could not be shared. Try again.' });
@@ -75,9 +76,8 @@ export default function Shopping() {
                 {money(total)}
               </T>
               <T kind="small" color={c.onHeaderMuted}>
-                Whole packs for {state.people} {state.people === 1 ? 'person' : 'people'}, using US average prices from
-                November 2026 for some items, our own rough estimates for the rest, and any prices you add. Store prices
-                will differ.{state.extras.length > 0 && ' Your extras are not included.'}
+                Whole packs for {state.people} {state.people === 1 ? 'person' : 'people'}. These are estimates, so store
+                prices will differ.{state.extras.length > 0 && ' Your extras are not included.'}
               </T>
               <View style={styles.wrap}>
                 <Button kind="main" label="Share list" disabled={!count} onPress={share} style={styles.flex} />
@@ -91,9 +91,9 @@ export default function Shopping() {
                   <T>
                     {done} of {count} in your cart
                   </T>
-                  <Check
+                  <Toggle
                     label="Hide items in the cart"
-                    checked={state.hideDone}
+                    on={state.hideDone}
                     onChange={(on) => update((d) => void (d.hideDone = on))}
                   />
                 </>
@@ -151,6 +151,7 @@ export default function Shopping() {
               {isItem ? (
                 <Button
                   kind="quiet"
+                  style={own.price}
                   label={have ? 'Have it' : money(row.item.cost)}
                   accessibilityLabel={`${name}, ${have ? 'you have this' : money(row.item.cost)}. Change price or mark as something you have`}
                   onPress={() => router.push({ pathname: '/item', params: { item: key } })}
@@ -158,6 +159,7 @@ export default function Shopping() {
               ) : (
                 <Button
                   kind="quiet"
+                  style={own.price}
                   label="Remove"
                   accessibilityLabel={`Remove ${name}`}
                   onPress={() => {
@@ -198,5 +200,7 @@ const own = StyleSheet.create({
   empty: { padding: 20, borderRadius: 28, gap: 12 },
   section: { paddingHorizontal: 16, paddingTop: 14, paddingBottom: 6 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 4, borderTopWidth: 1, marginHorizontal: 16 },
+  // Lines the text up with the end of the row, not the edge of the button.
+  price: { marginRight: -8 },
   tick: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 60, paddingVertical: 8 },
 });

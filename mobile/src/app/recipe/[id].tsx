@@ -3,9 +3,9 @@ import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { DAYS, DIETS, RECIPE_BY_ID, SLOTS } from '@shared/lib/recipes';
-import { Allergens, Ingredients, Method, RecipeVideo } from '@/components/recipe';
+import { Allergens, Ingredients, Method, RecipeVideo, facts } from '@/components/recipe';
 import { useToast } from '@/components/toast';
-import { Button, Chip, Chips, Page, Plate, Stepper, T } from '@/components/ui';
+import { Button, DayPicker, LinkRow, Page, Plate, Stepper, T, styles } from '@/components/ui';
 import { update, useStore } from '@/store';
 import { useColors } from '@/theme';
 
@@ -15,6 +15,8 @@ export default function RecipeScreen() {
   const c = useColors();
   const say = useToast();
   const [adding, setAdding] = useState(false);
+  // Looking at a recipe for more people does not change the week plan.
+  const [people, setPeople] = useState(state.people);
   const recipe = RECIPE_BY_ID[id];
   if (!recipe)
     return (
@@ -31,6 +33,7 @@ export default function RecipeScreen() {
           headerRight: () => (
             <Button
               kind="headerAction"
+              style={styles.headerEdge}
               label={saved ? 'Saved' : 'Save'}
               accessibilityLabel={saved ? 'Remove favorite' : 'Save as favorite'}
               icon={{ ios: saved ? 'heart.fill' : 'heart', android: 'favorite', web: 'favorite' }}
@@ -49,57 +52,49 @@ export default function RecipeScreen() {
       <View style={own.head}>
         <T kind="title">{recipe.name}</T>
         <T kind="label">
-          {[
+          {facts(
             `${recipe.kcal} calories a serving`,
             `${recipe.minutes} min`,
             SLOTS[recipe.slot],
             recipe.diet > 0 && DIETS[recipe.diet],
-          ]
-            .filter(Boolean)
-            .join(' · ')}
+          )}
         </T>
       </View>
       <Button
         kind="main"
         label="Start cooking"
-        onPress={() => router.push({ pathname: '/cook/[id]', params: { id, servings: state.people } })}
+        onPress={() => router.push({ pathname: '/cook/[id]', params: { id, servings: people } })}
       />
       <Button label="Add to week" accessibilityState={{ expanded: adding }} onPress={() => setAdding(!adding)} />
       {adding && (
         <View style={own.head}>
           <T kind="small">Pick a day. This replaces the {SLOTS[recipe.slot].toLowerCase()} already planned for it.</T>
-          <Chips>
-            {DAYS.map((name, day) => (
-              <Chip
-                key={name}
-                label={name}
-                on={state.week[day][recipe.slot]?.id === id}
-                onPress={() => {
-                  update((d) => void (d.week[day][recipe.slot] = { id, portion: 1 }));
-                  setAdding(false);
-                  say({ text: `Added to ${name}`, canUndo: true });
-                }}
-              />
-            ))}
-          </Chips>
+          <DayPicker
+            isOn={(day) => state.week[day][recipe.slot]?.id === id}
+            onPick={(day) => {
+              update((d) => void (d.week[day][recipe.slot] = { id, portion: 1 }));
+              setAdding(false);
+              say({ text: `Added to ${DAYS[day]}`, canUndo: true });
+            }}
+          />
         </View>
       )}
       <T kind="heading">Ingredients</T>
       <Stepper
         label="People"
-        value={String(state.people)}
-        canLower={state.people > 1}
-        canRaise={state.people < 8}
-        onStep={(by) => update((d) => void (d.people += by))}
+        value={String(people)}
+        canLower={people > 1}
+        canRaise={people < 8}
+        onStep={(by) => setPeople(people + by)}
       />
-      <Ingredients recipe={recipe} servings={state.people} />
+      <Ingredients recipe={recipe} servings={people} />
       <T kind="heading">Method</T>
       <Method recipe={recipe} />
       <T kind="heading">Allergens</T>
       <Allergens recipe={recipe} />
       <RecipeVideo recipe={recipe} />
       <T kind="small">Calories are estimates based on USDA food data.</T>
-      <Button kind="quiet" label="How the numbers work" onPress={() => router.push('/about')} />
+      <LinkRow label="How the numbers work" onPress={() => router.push('/about')} />
     </Page>
   );
 }

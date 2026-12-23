@@ -6,7 +6,7 @@ import * as SystemUI from 'expo-system-ui';
 import { useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 import { ToastProvider } from '@/components/toast';
-import { Button } from '@/components/ui';
+import { Button, styles } from '@/components/ui';
 import { load } from '@/store';
 import { useColors } from '@/theme';
 
@@ -16,8 +16,15 @@ export const unstable_settings = { initialRouteName: '(tabs)' };
 
 // Android shows a back arrow on every screen, so only iPhones need a close button on pop-up screens.
 const close =
-  Platform.OS === 'android' ? undefined : () => <Button kind="quiet" label="Close" onPress={() => router.back()} />;
-const popUp = { presentation: 'modal', headerRight: close } as const;
+  Platform.OS === 'android'
+    ? undefined
+    : () => <Button kind="quiet" label="Close" onPress={() => router.back()} style={styles.headerEdge} />;
+const popUp = {
+  presentation: 'modal',
+  headerRight: close,
+  // iPhones have no back arrow here. The browser preview adds one unless told not to.
+  ...(Platform.OS === 'web' && { headerLeft: () => null }),
+} as const;
 
 export default function RootLayout() {
   const c = useColors();

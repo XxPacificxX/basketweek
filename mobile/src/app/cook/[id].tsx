@@ -42,8 +42,10 @@ export default function Cook() {
         ) : (
           <T kind="step">{recipe.steps[step - 1]}</T>
         )}
-        <Bar share={step / last} />
       </ScrollView>
+      <View style={own.progress}>
+        <Bar share={step / last} />
+      </View>
       <View style={[styles.row, own.foot]}>
         {step > 0 && <Button label="Back" style={styles.flex} onPress={() => setStep(step - 1)} />}
         <Button
@@ -71,6 +73,7 @@ const own = StyleSheet.create({
     borderBottomRightRadius: 28,
   },
   body: { paddingHorizontal: 20, paddingBottom: 20, gap: 16 },
+  progress: { paddingHorizontal: 20, paddingTop: 12 },
   foot: { paddingHorizontal: 16, paddingTop: 12 },
   next: { flex: 2, minHeight: 60 },
 });
