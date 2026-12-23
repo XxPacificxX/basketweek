@@ -34,8 +34,8 @@ Everything a person enters stays in their browser. There is no server, account o
 
 ## Install the Android app
 
-The install file is on the [releases page](https://github.com/XxPacificxX/basketweek/releases). It is a test copy, not a
-Google Play version.
+The install file is in the [android-install-file branch](https://github.com/XxPacificxX/basketweek/tree/android-install-file/install),
+kept apart because of its size. It is a test copy, not a Google Play version.
 
 ## Before launch
 
